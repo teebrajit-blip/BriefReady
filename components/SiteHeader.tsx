@@ -1,0 +1,21 @@
+import Link from "next/link";
+import { BrandMark } from "./icons";
+
+export default function SiteHeader() {
+  return (
+    <header className="site-header">
+      <div className="shell header-inner">
+        <Link href="/" className="brand" aria-label="BriefReady home">
+          <BrandMark size={30} />
+          <span className="brand-name">BriefReady</span>
+        </Link>
+        <p className="header-tagline">Nothing is Confirmed unless the client said it.</p>
+        <nav className="header-nav" aria-label="Main">
+          <Link href="/samples" className="nav-link">
+            Test notebook
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
