@@ -1638,6 +1638,22 @@ code {
   padding: 18px 20px;
 }
 
+.quote-check-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.quote-check-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .stage-nav {
   display: flex;
   align-items: center;

@@ -344,6 +344,10 @@ export default function Workspace(props: WorkspaceProps) {
             ) : null}
 
             <div className="panel stage-card">
+              <p className="quote-check-note">
+                <strong>Check that each quote really supports its point.</strong> Code can prove the
+                words exist in the request, not that they mean what the label says.
+              </p>
               <ItemList
                 items={items}
                 activeId={activeId}
