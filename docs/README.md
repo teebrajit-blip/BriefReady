@@ -23,8 +23,8 @@ This folder holds the written material for submitting and presenting BriefReady.
 | Automated tests (173) | Passing |
 | TypeScript, ESLint, production build | Passing |
 | Privacy notes, accessibility notes, limitations, roadmap | Written |
-| Live deployment URL | **To be done by the team** (see README → Deployment) |
-| Gemini API key and model | **To be done by the team** (`GEMINI_API_KEY`, `GEMINI_MODEL` in `.env.local`) |
+| Live deployment URL | https://briefready-delta-liart.vercel.app (Vercel project `briefready`) |
+| Gemini API key and model | Configured server-side in Vercel (`GEMINI_API_KEY`, `GEMINI_MODEL`) and `.env.local` |
 | 5–8 real user interviews | **To be done by the team** (guide and log in `01-problem-and-evidence.md`) |
 | User-testing results and quotes | **To be done by the team** (tables in `05-evaluation.md`) |
 | Team names, roles, contributions | **To be done by the team** (`08-team-and-contributions.md`) |

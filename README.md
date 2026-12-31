@@ -10,7 +10,7 @@ BriefReady takes one pasted project request and produces three things a freelanc
 
 The core idea is simple: **the AI proposes, our code verifies.** Every Confirmed point carries a quote that really exists in the request. Vague, tentative, negated or conflicting wording is downgraded to Unclear. Topics the client never mentioned are found by a fixed checklist in code — the AI cannot invent them and is never asked to.
 
-- Live app: `[FILL IN after deploying, e.g. https://briefready.vercel.app]`
+- Live app: https://briefready-delta-liart.vercel.app
 - Test notebook (20 requests with expected results): `/samples`
 - Submission pack: [`docs/`](docs/README.md)
 
@@ -239,7 +239,7 @@ The pure logic is fully covered without mocking the Gemini SDK — the route han
 4. Deploy, open `/`, run the “Vague bakery” sample and one live request, and check the browser network tab shows no API key.
 5. Put the live URL at the top of this README and in the submission form.
 
-Deployed URL: `[FILL IN]`
+Deployed URL: https://briefready-delta-liart.vercel.app
 
 ---
 
