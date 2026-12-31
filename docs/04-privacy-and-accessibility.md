@@ -9,23 +9,25 @@
 | Typing on the landing page (not yet analysed) | Nowhere | This browser’s `localStorage` (so a refresh does not lose it) |
 | Analysing a sample in **demo mode** | Nowhere — canned AI output is already in the page; verification runs in the browser | `localStorage` on this device |
 | Analysing own text in **live mode** | Browser → this app’s `/api/analyze` route → Google Gemini API | `localStorage` on this device; not stored on our server |
-| Checking a client reply in live mode | Same path as live analysis | `localStorage` on this device |
-| Accepting a reply change | Nothing is sent; the change is applied locally from already-verified points | `localStorage` on this device |
-| Pressing **Clear** | Nothing is sent | The `briefready:v1` entry is removed |
+| Checking a client answer in live mode | Browser → `/api/analyze` → Google Gemini API | `localStorage` on this device; not stored on our server |
+| Clicking **Suggest** (Ask AI) in live mode | Browser → `/api/assume` → Google Gemini API with the request text, topic and suggestions prompt | `localStorage` on this device; not stored on our server |
+| Accepting a verified change or an AI suggestion | Nothing is sent; the change is applied locally | `localStorage` on this device |
+| Pressing **Clear** | Nothing is sent | The `briefready:v2` entry is removed (theme preference `briefready:theme` is separate) |
 
-The request body to `/api/analyze` contains only `{ text }`. It is validated to be 1–5,000 characters, forwarded to Google Gemini using the server-side key, verified, and returned. No cookies, accounts, analytics or advertising scripts are used. There is no database.
+The request body to `/api/analyze` contains only `{ text }`; the body to `/api/assume` contains `{ text, topics }`. Both are validated (1–5,000 characters; topics limited to the fixed list), rate-limited in memory, forwarded to Google Gemini using the server-side key, and returned without server-side storage. No cookies, accounts, analytics or advertising scripts are used. There is no database.
 
 ### What the user is told
 
 - Next to the request input: a short privacy note explaining that live analysis sends the text to Google Gemini, that demo mode keeps everything in the browser, and that names, phone numbers and other personal details should be removed before pasting.
 - In the footer, on every page: a reminder that request text is never logged and that live text goes to Google Gemini.
 - In the review bar: whether the result came from **demo mode — canned AI output** or **live AI — Google Gemini**, so nobody mistakes one for the other after a reload.
-- The reply card repeats that a reply is treated like the original request (checked against its own quotes), and that nothing changes until the user accepts.
+- The answer box repeats that an answer is treated like the original request (checked against its own quotes), and that nothing changes until the user accepts.
+- The **Suggest** box labels options **AI suggestion**, says they are not from the client, and states that accepting one only saves a proposal awaiting the client; the brief keeps it under **To be confirmed**.
 
 ### How the key is protected
 
-- `GEMINI_API_KEY` and `GEMINI_MODEL` have no `NEXT_PUBLIC_` prefix. They are read only inside the Node.js route handler (`app/api/analyze/route.ts`).
-- The browser never imports `@google/genai`; the only client code that talks to the server is `lib/client.ts`, which calls `/api/analyze`.
+- `GEMINI_API_KEY` and `GEMINI_MODEL` have no `NEXT_PUBLIC_` prefix. They are read only inside the Node.js route handlers (`app/api/analyze/route.ts` and `app/api/assume/route.ts`); `/api/status` checks only whether they are set.
+- The browser never imports `@google/genai`; the only client code that talks to the server is `lib/client.ts`, which calls `/api/analyze` and `/api/assume`.
 - Error responses never echo environment values.
 - `.env*` is git-ignored, with `.env.example` as the only committed placeholder file. Real keys do not belong in the repository.
 
@@ -33,7 +35,7 @@ The request body to `/api/analyze` contains only `{ text }`. It is validated to 
 
 ### Logging
 
-- `/api/analyze` logs only `[analyze] attempt N failed: <ErrorName>` on failure. It never logs request text, reply text, model output or headers.
+- `/api/analyze` logs only `[analyze] attempt N failed: <ErrorName>` (and sometimes the HTTP status) on failure. `/api/assume` logs `[assume] attempt N failed: <ErrorName>` in the same way. Neither logs request text, answer text, model output or headers.
 - The browser client logs nothing.
 - There is no server-side request logging configured by the app. Hosting providers (e.g. Vercel) keep their own access logs with URLs and metadata, not request bodies; check your provider’s data policy if this matters to you.
 
@@ -74,22 +76,23 @@ BriefReady aims to be usable by keyboard, screen reader and on a small phone. Th
 ### Keyboard and focus
 
 - Every interactive element is a native `button`, `a`, `textarea`, `input` or `select`, or a real checkbox inside a label. Custom-styled controls keep their native element (the checklist uses a visually hidden `<input type="checkbox">` followed by a styled box; focus goes to the real input and a visible focus ring is drawn on the box).
-- Quote highlights in the request are `<button>` elements; Tab reaches each one, Enter activates it, and on narrow screens activation also switches to the Request tab so the highlighted quote is visible.
-- Mobile tabs and the output tabs use `role="tablist"` / `role="tab"` with `aria-selected`, so their state is announced.
+- Quote highlights in the request are `<button>` elements; Tab reaches each one, Enter activates it, and activating “Show quote in request” switches to the Request stage so the highlighted quote is visible.
+- Stage tabs (below 1280px) use `role="tablist"` / `role="tab"` with `aria-selected`, so their state is announced. At 1280px and wider the same sections are links in the sidebar.
 - The coverage toggle uses `aria-pressed`; the copy button reports state through a polite live region (“Copied”, “Copy failed”).
-- The save status is a polite status region (“Saved on this device”).
+- The save status is a status region (“Saved in this browser”). The theme toggle has an accessible name and reflects the current theme.
 - Focus outlines are defined and not removed; `:focus-visible` styling is used for custom controls.
 
 ### Forms and errors
 
 - The request textarea has a visible label, a hint, a counter and a maximum length. The Analyse button is disabled while a request is in flight.
 - Errors appear in a `role="alert"` region directly above the button, with text that says what went wrong and what to do next (missing key, missing model, network failure, timeout, too long).
-- Reply errors appear next to the reply button in the same way.
+- Answer and suggestion errors appear next to the relevant question in `role="alert"` regions. A 429 rate-limit response shows its friendly message through the same error path.
 - Destructive actions (Clear, rebuild brief) ask for confirmation before discarding anything.
 
 ### Layout and motion
 
-- Responsive from 360 px phones up. Under 1024 px the two-pane workbench becomes a single pane with a tab bar (Request, Points, Brief, Questions, Checklist) showing counts; on desktop both panes are visible and the left pane is sticky.
+- Responsive from 360 px phones up. The workspace shows one section at a time on every screen size: a sidebar with “This brief” section links at 1280px and wider, and horizontal stage tabs (Request, Points, Brief, Questions, Checklist) with counts below 1280px. Previous/next controls sit in the footer.
+- Long content wraps, and the stage panel is designed to stay readable on a phone viewport without horizontal scrolling.
 - No information or functionality depends on hover: tooltips have visible equivalents or visible labels.
 - `prefers-reduced-motion: reduce` disables transitions and smooth scrolling.
 - Text zoom: layout is built with relative units and wrapping; long unbroken words in requests wrap (`overflow-wrap: anywhere`).
@@ -97,7 +100,7 @@ BriefReady aims to be usable by keyboard, screen reader and on a small phone. Th
 
 ### Contrast and reading level
 
-- Palette: ink `#1c2b2a` on paper `#f5f0e6` (very high contrast); status colours on tinted backgrounds chosen to stay readable; focus ring indigo/ink. **To confirm:** run a contrast checker (e.g. WebAIM or Lighthouse) on every status chip and muted caption and record the ratios: `[FILL IN: ratios]`.
+- Palette: neutral light and dark UI surfaces with an indigo accent; status colours are paired with icons and labels, and both themes aim for readable contrast. **To confirm:** run a contrast checker (e.g. WebAIM or Lighthouse) on every status chip and muted caption in both themes and record the ratios: `[FILL IN: ratios]`.
 - Copy avoids jargon where possible: the UI explains “Confirmed”, “Unclear” and “Missing” in plain words in the legend on the landing page.
 - The interface text is English; Hinglish requests are supported as input (quotes stay in the original words, extracted point text is English).
 
@@ -107,7 +110,7 @@ BriefReady aims to be usable by keyboard, screen reader and on a small phone. Th
 - No screen-reader walkthrough (NVDA, VoiceOver or TalkBack) has been logged yet.
 - Tabs do not implement roving-tabindex arrow-key navigation; Tab moves between them, which is usable but not the full WAI-ARIA pattern.
 - The toast-like “Copied” feedback is not announced as a status change to a live region if the button label is used as the accessible name (it is visually inside the button with `aria-live="polite"`; a screen-reader check is needed).
-- Focus is not explicitly moved to the workspace when analysis finishes. On desktop the new content is next in reading order; on mobile the Points tab is selected.
+- Focus is not explicitly moved to the workspace when analysis finishes. The new content is next in reading order and the Points stage is selected.
 - Drag/reorder of points is not implemented (not required by the current design).
 
 ### Accessibility checklist to complete before submission

@@ -16,7 +16,7 @@ We list these plainly because BriefReady’s whole value is honesty about what i
 - **Contradiction detection is model-dependent.** Code verifies that both conflicting quotes exist and downgrades the affected points, but deciding that two statements actually contradict each other is the model’s judgement. Two different facts can be wrongly flagged as a conflict, or a real contradiction can be missed.
 - **Vagueness is partly subjective.** “Clean” or “modern” are downgraded as vague by list; one could argue a clear enough design direction exists in some contexts. The user can edit the text, but editing does not re-run the status check.
 - **Prompt injection is mitigated, not eliminated.** The prompt says the request is data, and code checks do not trust the model’s labels, but a hostile request could still influence which points the model proposes. It cannot, however, make a fact Confirmed without a real quote that passes the wording checks. The hostile sample shows one attempt; this is not a formal security proof.
-- **No live-model benchmark yet.** The 20 samples use canned raw “AI output”. They prove the verification layer catches known bad output; they do not measure how often a real Gemini model produces that bad output. The live evaluation table in `05-evaluation.md` is a template until a key is configured.
+- **No live-model benchmark yet.** The 20 samples use canned raw “AI output”. They prove the verification layer catches known bad output; they do not measure how often a real Gemini model produces that bad output. The live evaluation table in `05-evaluation.md` is still not collected.
 
 ### Product scope
 
@@ -25,8 +25,9 @@ We list these plainly because BriefReady’s whole value is honesty about what i
 - **Fixed template.** The brief always has the same nine headings (the last one, `other`, is optional and often empty). Custom sections, tone or language choices are not supported. The brief is deliberately plain text, not a formatted document export.
 - **No share link or download.** Copy-to-clipboard only. No PDF/Word export.
 - **No accounts or sync.** `localStorage` only; clearing browser data loses saved work. There is no collaboration.
-- **Demo mode is canned.** It is labelled as such; it is not a live model call. Editing the request switches to live mode, which needs a key.
-- **Small screens** use a single-pane tab layout instead of the two-pane workbench; the side-by-side “before/after” of a proposal stacks vertically.
+- **Demo mode is canned.** It is labelled as such; it is not a live model call. Editing the request switches to live mode, which needs a key. In demo mode, **Verify answer** only works with the sample’s stored practice reply; arbitrary pasted answers need live AI.
+- **Ask AI suggestions are guesses, not evidence.** Accepted suggestions stay **To be confirmed (Proposed, awaiting client)** and never count as Confirmed until the client replies and the answer is verified. In demo mode or when live AI fails, deterministic starter options are shown; these are generic presets, not tailored to the client.
+- **Single-stage layout on every screen.** The workspace shows one section at a time; on phones the stage tabs wrap/scroll, and proposal details stack vertically.
 - **No analytics.** We cannot see how the app is used, which is good for privacy but means usage claims must come from user testing.
 
 ### Operations and security
@@ -54,8 +55,8 @@ Ordered roughly by value per effort.
 1. **Complete user testing** (5–8 interviews) and the live-mode evaluation; publish the results in `05-evaluation.md` and tune wording lists or prompt only where evidence supports it.
 2. **Shared rate limiting** (e.g. Upstash Redis or Vercel WAF) for the AI routes, plus a request-size cap at the platform level.
 3. **Accessibility audit** (axe + Lighthouse + one screen-reader pass) and fix findings, including full tab keyboard behaviour.
-4. **Browser matrix pass** on Firefox and Safari, especially clipboard fallback and `localStorage` error handling.
-5. **Live deployment** with real env vars and a documented privacy check (no key in the client bundle or responses).
+4. **Browser matrix pass** on Firefox and Safari, especially clipboard fallback, theme persistence and `localStorage` error handling.
+5. **Privacy check on the live deployment** (confirm no key in the client bundle, responses or logs) and record the result in `04-privacy-and-accessibility.md`.
 
 ### Later
 

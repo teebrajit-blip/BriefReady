@@ -20,7 +20,7 @@ This folder holds the written material for submitting and presenting BriefReady.
 | --- | --- |
 | Working app (core flow, reply loop, contradiction detection, coverage view) | Built and verified locally |
 | 20-request test notebook with expected labels | Built; `/samples` page and `tests/samples.test.ts` |
-| Automated tests (173) | Passing |
+| Automated tests (202 in 7 files) | Passing |
 | TypeScript, ESLint, production build | Passing |
 | Privacy notes, accessibility notes, limitations, roadmap | Written |
 | Live deployment URL | https://briefready-delta-liart.vercel.app (Vercel project `briefready`) |
