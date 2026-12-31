@@ -25,9 +25,9 @@ This folder holds the written material for submitting and presenting BriefReady.
 | Privacy notes, accessibility notes, limitations, roadmap | Written |
 | Live deployment URL | https://briefready-delta-liart.vercel.app (Vercel project `briefready`) |
 | Gemini API key and model | Configured server-side in Vercel (`GEMINI_API_KEY`, `GEMINI_MODEL`) and `.env.local` |
-| 5–8 real user interviews | **To be done by the team** (guide and log in `01-problem-and-evidence.md`) |
-| User-testing results and quotes | **To be done by the team** (tables in `05-evaluation.md`) |
-| Team names, roles, contributions | **To be done by the team** (`08-team-and-contributions.md`) |
-| Final AI-disclosure wording in the team's own words | **To be done by the team** (`07-ai-assistance-disclosure.md`) |
+| 5–8 real user interviews | Not yet collected (guide and log in `01-problem-and-evidence.md`) |
+| User-testing results and quotes | Not yet collected (tables in `05-evaluation.md`) |
+| Team names, roles, contributions | Recorded in `08-team-and-contributions.md` (Teebrajit Kalita, leader; Harshita Kalita, nothing yet) |
+| Final AI-disclosure wording in the team's own words | Drafted in `07-ai-assistance-disclosure.md`; the project owner will rewrite the personal statement |
 
-Everything marked **To be done by the team** needs a real person, a real account or a real conversation, so it cannot be filled in honestly by an automated build. The templates are ready to fill.
+Human-only items (interviews, user-testing results, manual QA/live-model evaluation, accessibility checks and final sign-off) are recorded as **Not yet collected** until a real person completes them. They cannot be filled in honestly by an automated build.

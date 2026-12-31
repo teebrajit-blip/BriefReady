@@ -1,43 +1,35 @@
 # 08 · Team and contributions
 
-> **To complete by the team.** Replace every placeholder with real names and real contributions. If this is an individual submission, delete the team table and list your own work; still complete the “Who can be contacted” and “Sign-off” lines.
-
 ## Team
 
-| Name | Role | Main contributions | Contact (optional) |
-| --- | --- | --- | --- |
-| `[NAME]` | `[e.g. Product & research]` | `[e.g. problem definition, 6 interviews, question order, final copy]` | `[EMAIL / HANDLE]` |
-| `[NAME]` | `[e.g. Engineering]` | `[e.g. verification layer, reply loop, tests, deployment]` | |
-| `[NAME]` | `[e.g. Design & accessibility]` | `[e.g. visual design, responsive layout, accessibility checks]` | |
-| `[NAME]` | `[e.g. Evaluation & docs]` | `[e.g. 20 test requests, browser smoke tests, submission pack]` | |
+- **Team:** CyberNexus
+- **Event:** MeetAndHack Hackathon
+
+| Name | Role | Contributions recorded |
+| --- | --- | --- |
+| Teebrajit Kalita | Team leader | Listed below |
+| Harshita Kalita | Team member | Nothing yet |
 
 ## Contribution detail
 
-Use this section to say specifically who did what. Reviewers value precision over generosity.
+Only work actually reported by the team is recorded here. Planned roles are not listed as completed work.
 
 | Area | What was done | Who |
 | --- | --- | --- |
-| Problem definition and scope | `[e.g. wrote the problem statement, picked the fixed topics]` | `[NAME]` |
-| User research | `[e.g. ran 6 interviews on <dates>, wrote evidence log]` | `[NAME]` |
-| Verification rules (`lib/analyse.ts`) | `[e.g. quote check, wording lists, negation rule]` | `[NAME]` |
-| Brief, questions, checklist templates | `[e.g. briefing text, question order]` | `[NAME]` |
-| Reply loop and conflict pruning | `[e.g. proposal logic, accept/reject UI]` | `[NAME]` |
-| Contradiction detection | `[e.g. conflict verification, conflict questions]` | `[NAME]` |
-| Coverage view | `[e.g. mapping normalised quotes to original text]` | `[NAME]` |
-| Interface and CSS | `[e.g. landing page, workspace, mobile tabs]` | `[NAME]` |
-| Server route and key handling | `[e.g. the /api/analyze route, env config, error handling]` | `[NAME]` |
-| Test notebook (20 requests) | `[e.g. wrote requests and expected labels]` | `[NAME]` |
-| Automated tests | `[e.g. five Vitest suites]` | `[NAME]` |
-| Manual / browser testing | `[e.g. smoke test on production build, mobile pass]` | `[NAME]` |
-| Deployment | `[e.g. Vercel project, env vars, live URL]` | `[NAME]` |
-| Documentation and submission | `[e.g. README, docs pack, demo script]` | `[NAME]` |
+| Scope and features | Chose the project's scope and main features | Teebrajit Kalita |
+| AI-directed build | Directed an AI coding assistant (OpenCode) to build the app, including the verification rules, reply loop, contradiction detection, coverage view and Ask AI | Teebrajit Kalita |
+| Code review | Reviewed the AI-generated code | Teebrajit Kalita |
+| Testing | Tested the app | Teebrajit Kalita |
+| Gemini key and deployment | Set up the Gemini API key and had OpenCode deploy to Vercel using the owner's account | Teebrajit Kalita |
+| Documentation | Edited the documentation | Teebrajit Kalita |
 | AI coding assistance | Used as described in `07-ai-assistance-disclosure.md` | — |
+| Other contributions | Nothing yet | Harshita Kalita |
 
 ## Who can be contacted
 
-- Submission contact: `[NAME, EMAIL]`
-- Live app: `[URL]`
-- Repository: `[URL]`
+- Submission contact: Not yet provided
+- Live app: https://briefready-delta-liart.vercel.app
+- Repository: https://github.com/teebrajit-blip/BriefReady
 
 ## Sign-off
 
@@ -45,6 +37,5 @@ By signing below, each team member confirms that the contributions listed above 
 
 | Name | Signature / initials | Date |
 | --- | --- | --- |
-| `[NAME]` | | `[DATE]` |
-| `[NAME]` | | `[DATE]` |
-| `[NAME]` | | `[DATE]` |
+| Teebrajit Kalita | Not yet signed | Not yet signed |
+| Harshita Kalita | Not yet signed | Not yet signed |

@@ -31,7 +31,7 @@ The request body to `/api/analyze` contains only `{ text }`; the body to `/api/a
 - Error responses never echo environment values.
 - `.env*` is git-ignored, with `.env.example` as the only committed placeholder file. Real keys do not belong in the repository.
 
-**To verify before submitting:** run a production build, open DevTools → Sources/Network while doing a live analysis, and confirm no key appears in any JS file, response header or response body. `[FILL IN: date and result of this check]`
+**To verify before submitting:** run a production build, open DevTools → Sources/Network while doing a live analysis, and confirm no key appears in any JS file, response header or response body. Result: Not yet collected.
 
 ### Logging
 
@@ -100,7 +100,7 @@ BriefReady aims to be usable by keyboard, screen reader and on a small phone. Th
 
 ### Contrast and reading level
 
-- Palette: neutral light and dark UI surfaces with an indigo accent; status colours are paired with icons and labels, and both themes aim for readable contrast. **To confirm:** run a contrast checker (e.g. WebAIM or Lighthouse) on every status chip and muted caption in both themes and record the ratios: `[FILL IN: ratios]`.
+- Palette: neutral light and dark UI surfaces with an indigo accent; status colours are paired with icons and labels, and both themes aim for readable contrast. **To confirm:** run a contrast checker (e.g. WebAIM or Lighthouse) on every status chip and muted caption in both themes and record the ratios. Result: Not yet collected.
 - Copy avoids jargon where possible: the UI explains “Confirmed”, “Unclear” and “Missing” in plain words in the legend on the landing page.
 - The interface text is English; Hinglish requests are supported as input (quotes stay in the original words, extracted point text is English).
 
@@ -117,9 +117,9 @@ BriefReady aims to be usable by keyboard, screen reader and on a small phone. Th
 
 | Check | How | Result |
 | --- | --- | --- |
-| Keyboard-only pass: land → tab to sample chip → Ent → analyse → edit a point → switch tabs → copy | Manual, no mouse | `[FILL IN]` |
-| Screen reader pass on landing + workspace (NVDA on Windows or VoiceOver on macOS) | Manual | `[FILL IN]` |
-| Automated audit of `/` and `/samples` | Lighthouse or axe DevTools | `[FILL IN: scores and issues]` |
-| Colour contrast of status chips, muted text, legends | Contrast checker | `[FILL IN]` |
-| 200% zoom and 360 px viewport | Browser zoom + device toolbar | `[FILL IN]` |
-| Reduced motion | OS setting enabled | `[FILL IN]` |
+| Keyboard-only pass: land → tab to sample chip → Enter → analyse → edit a point → switch stages → copy | Manual, no mouse | Not yet collected |
+| Screen reader pass on landing + workspace (NVDA on Windows or VoiceOver on macOS) | Manual | Not yet collected |
+| Automated audit of `/` and `/samples` | Lighthouse or axe DevTools | Not yet collected |
+| Colour contrast of status chips, muted text, legends | Contrast checker | Not yet collected |
+| 200% zoom and 360 px viewport | Browser zoom + device toolbar | Not yet collected |
+| Reduced motion | OS setting enabled | Not yet collected |

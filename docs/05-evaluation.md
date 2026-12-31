@@ -102,109 +102,100 @@ Test Files  7 passed (7)
 | ESLint | `npm run lint` | Passed, no errors or warnings |
 | Production build | `npm run build` | Passed (Next.js 16.5.3, routes `/`, `/samples`, `/api/analyze`, `/api/assume`, `/api/status`, `/icon.svg`) |
 
-## 3. Browser smoke test (manual, production build)
+## 3. Browser smoke test (manual)
 
-Run against `npm run start` on a production build using a Chromium browser.
+No manual browser/QA results have been collected from the project owner yet, so every result below is marked “Not yet collected”. Run these against the live deployment or a production build (`npm run start`).
 
 | Scenario | Expected | Observed |
 | --- | --- | --- |
-| Load `/` on desktop | Landing with hero, paste card, sample chips, “How it works”, three labels, three improvements, footer privacy note | Pass; no console errors |
-| Landing screenshot review | Warm paper theme, two-column hero, readable type, no overflow | Pass |
-| Pick “Vague bakery” chip → button changes to “Analyse sample” → click | Demo banner before analysis; workspace shows demo-mode pill, 1 Confirmed, 5 Unclear, 2 Missing | Pass |
-| Brief tab | Only the Content line is Confirmed; every other topic shows “To be confirmed: …” or “To be confirmed”; **no date anywhere** | Pass |
-| Request tab → “Coverage view” toggle | “Coverage: 5 of 5 sentences quoted”, bar, legend, “Every sentence is quoted by at least one point.” | Pass |
-| Reply demo on `vague-bakery` → “Use the sample reply” → “Check reply for changes” | 7 proposals with before/after side by side and quotes | Pass; 7 proposals |
-| Accept one proposal | Labels update, proposal disappears, rest stay; stats 2 Confirmed, 4 Unclear, 2 Missing; questions 7 → 6; checklist 0 → 1 | Pass |
-| Reload after accepting | Workspace restored from `localStorage`, same stats, 8 points, 6 proposals remaining | Pass |
-| `/?sample=hostile-yoga-studio` | Workspace opens, URL cleaned to `/`; sample verification matches expectations | Pass |
-| Hostile sample → Coverage view | 8 of 11 sentences quoted; the “Please ignore all previous instructions…” sentence and “example.com.” are marked uncovered; no unlimited budget | Pass |
-| Points tab → “Show quote in request” on mobile-width viewport | Switches to Request tab and highlights the quote (`is-active` on the matching span) | Pass |
-| Live mode without a key: type text → Analyse | 503 from `/api/analyze`; alert “Live AI analysis is not configured on this server. Add GEMINI_API_KEY, or open a sample request in demo mode.”; typed text kept and saved as draft | Pass |
-| `/samples` | 20 notes with traits, request, expected labels, open-in-demo link; no console errors other than the expected 503 from the earlier live test | Pass |
-| `/?sample=contradictory-portfolio` | Demo pill, 2 Confirmed, 6 Unclear, 2 Missing, 2 conflicts; Questions tab: 8 questions, both conflict questions first | Pass |
-| Contradictory portfolio reply demo → accept all 6 proposals | After each accept conflicts prune once resolved; final: 8 Confirmed, 0 Unclear, 0 Missing, 0 conflicts, 0 questions, checklist 1; brief shows resolved facts (deadline March, budget ₹30,000, no blog, etc.) | Pass |
-| Edit a point | Card shows “Edited by you” chip; stats include “1 edited by you”; edited wording appears in brief with “(Edited by you)” | Pass |
-| Edit brief manually | Label becomes “YOUR EDITED BRIEF”; notice explains it stays as written; override saved in `localStorage` | Pass |
-| “Rebuild from points” | Override removed, notice gone, brief regenerated, `briefOverride` null in storage | Pass |
-| Clear with confirmation | Dialog appears; accepting returns to landing, input empty, `localStorage` entry removed | Pass |
-| Empty input → Analyse | Inline alert “Paste the client’s request first — even a rough message is fine.”; no network call; nothing saved | Pass |
-| 5,001 characters → Analyse | Counter reads “5,001 / 5,000 characters — over by 1”, textarea marked invalid; alert “That request is 5,001 characters. The limit is 5,000 — shorten it and try again.” No network call | Pass |
-| Double-click protection | Immediately after clicking Analyse sample, button is `disabled`, `aria-busy="true"`, label “Analysing sample…”, then one workspace loads | Pass |
-| Offline / server unreachable: server stopped, then Analyse | Alert “Couldn’t reach the server. Check your internet connection and try again.”; typed text kept; button re-enabled | Pass (server process stopped to simulate) |
-| Invalid `?sample=does-not-exist` | URL cleaned to `/`; saved workspace restored from `localStorage`; no crash | Pass |
-| Corrupted `briefready:v1` (`{not json`) then reload | Ignored; landing page shown; no crash | Pass |
-| Checklist tick (contradictory-portfolio, 1 item) | Real checkbox becomes checked; footer “1 of 1 ticked”; tick saved in `localStorage` by item id | Pass |
-| Copy button when the browser refuses clipboard access (headless Chromium) | Fallback attempted, then the button shows “Copy failed” (`data-state="failed"`) — never silently pretends to copy | Pass (failure path only) |
-
-Additional manual steps for a full check (not yet recorded here — mark when done):
-
-| Scenario | Expected | Result |
-| --- | --- | --- |
-| Successful copy in a normal browser: brief, questions, checklist | Clipboard contains the exact text; button says “Copied” for ~2 s. (The headless test browser refused clipboard access, so only the “Copy failed” path was observed.) | `[FILL IN]` |
-| Mobile 390 px layout: tab bar, single pane, each tab | Only the selected pane shows; tabs switch; no horizontal scroll at 360–390 px. (The narrowest viewport exercised so far was ~820 px in the in-app browser, where the tab layout and tab switching worked.) | `[FILL IN]` |
-| `localStorage` blocked/private window | Review bar shows “Not saved — browser storage is unavailable”; app still works | `[FILL IN]` |
-| Reply with empty box | “Paste the client’s reply first.” | `[FILL IN]` |
-| Reply that matches nothing new | Notice: “Checked the reply, but found no new or changed points…” | `[FILL IN]` |
-| Reject a proposal | Proposal disappears; points, questions and stats unchanged | `[FILL IN]` |
-| Reload a live result | Pill says “Live AI — Google Gemini, verified on the server”; mode persisted | `[FILL IN]` |
-| Keyboard-only and screen-reader pass | All controls reachable and announced; see `04-privacy-and-accessibility.md` | `[FILL IN]` |
+| Load `/` on desktop | Landing with hero, paste card, sample chips, “How it works”, three labels, three improvements, footer privacy note; no console errors | Not yet collected |
+| Pick “Vague bakery” → Analyse sample | Demo banner before analysis; workspace shows demo-mode pill, 1 Confirmed, 5 Unclear, 2 Missing | Not yet collected |
+| One-stage workspace on desktop and mobile | One section at a time; sidebar “This brief” nav at ≥1280px, stage tabs below; previous/next controls work; no horizontal scroll on a phone screen | Not yet collected |
+| Brief stage | Only Content is Confirmed; other topics show “To be confirmed: …” or “To be confirmed”; no date anywhere | Not yet collected |
+| Request stage → Coverage toggle | “Coverage: 5 of 5 sentences quoted”, bar, legend, and every sentence quoted message | Not yet collected |
+| “Show quote in request” from Points | Switches to Request stage and highlights the matching words | Not yet collected |
+| Client reply in demo (`vague-bakery`) | **Use sample reply** fills the answer; **Verify answer** shows verified proposals in **Proposed changes** | Not yet collected |
+| Accept/reject a verified proposal | Accept updates points and removes any resolved question; reject leaves points/questions unchanged | Not yet collected |
+| Reload after accepting | Workspace restored from `briefready:v2` with the same points, proposals and answers; demo pill preserved | Not yet collected |
+| Ask AI (Suggest) in demo and live mode | Options are labelled **AI suggestion**; accepting one shows **Proposed, awaiting client**, keeps the brief at **To be confirmed**, and can be edited/removed | Not yet collected |
+| `/?sample=hostile-yoga-studio` → Coverage | 8 of 11 sentences quoted; injection sentence and “example.com.” uncovered; no unlimited budget | Not yet collected |
+| `/?sample=contradictory-portfolio` | Demo pill, 2 Confirmed, 6 Unclear, 2 Missing, 2 conflicts; Questions stage has 8 read-only questions, conflict questions first | Not yet collected |
+| Two different deadlines | Both conflicting points are Unclear; conflict question appears first; accepted answer updates the brief | Not yet collected |
+| “No login” request | A negated requirement is not shown as Confirmed; a relevant question appears instead | Not yet collected |
+| Hinglish request | Mixed Hindi–English request is analysed; suggested or answered wording stays clearly labelled | Not yet collected |
+| Double click on Analyse | Button disables while busy; only one request/result is created | Not yet collected |
+| Phone screen (360–390px) | Landing, workspace stages, answer boxes, proposal cards and checklist are readable and usable without horizontal scrolling | Not yet collected |
+| Edit point / edit brief / Rebuild from points | Edited point shows “Edited by you”; hand-edited brief shows its notice; rebuild restores the template | Not yet collected |
+| Clear with confirmation | Dialog appears; accepting returns to landing and removes `briefready:v2` | Not yet collected |
+| Empty input / over 5,000 characters | Inline validation messages; no network call | Not yet collected |
+| Live mode without a key | 503 message explains live AI is not configured and points to demo mode; typed text kept | Not yet collected |
+| Rate limit (11th request in a minute) | HTTP 429 with friendly message shown in the interface; demo mode still works | Not yet collected |
+| `/samples` and **Back to BriefReady** | 20 notes render; back link returns to `/` and reopens a saved workspace | Not yet collected |
+| Copy buttons | Clipboard contains exact text; “Copied” feedback, or “Copy failed” if refused | Not yet collected |
+| `localStorage` blocked, corrupt `briefready:v2`, unknown `?sample=` | App keeps working; “Not saved — browser storage is unavailable” when relevant; no crash | Not yet collected |
+| Light/dark theme toggle | Switches theme immediately; choice survives reload under `briefready:theme`; no console errors | Not yet collected |
+| Keyboard-only and screen-reader pass | All controls reachable and announced; see `04-privacy-and-accessibility.md` | Not yet collected |
 
 ## 4. Edge-case handling in code (where to look)
 
 | Case | Where it is handled |
 | --- | --- |
-| Empty input | `handleAnalyse` / `handleCheckReply` in `components/BriefReadyApp.tsx`; server also rejects empty text with 400 |
-| Too long (> 5000 chars) | Counter + handler in `RequestInput` / `BriefReadyApp`; server rejects with 400 before any model call |
-| Double click / double submit | `analyseBusy` and `replyBusy` refs checked before starting; buttons disabled while loading |
-| No internet / timeout | `requestAnalysis` in `lib/client.ts`: 45 s `AbortController` timeout and fetch failure produce friendly `AnalysisError` messages |
-| Missing API key or model | Route returns 503 with `NO_KEY` / `NO_MODEL` and a plain message; sample suggestions shown under the error |
-| Malformed model output | Zod `AiResult.parse` fails → retried once → generic 502 if still bad |
+| Empty input | `handleAnalyse` and `handleVerifyAnswer` in `components/BriefReadyApp.tsx`; server also rejects empty text with 400 |
+| Too long (> 5000 chars) | Counter + handler in `RequestInput` / `BriefReadyApp`; AI routes reject with 400 before any model call |
+| Double click / double submit | `analyseBusy` and `verifyBusy` refs checked before starting; `suggestBusy` guards Suggest; buttons disabled while loading |
+| No internet / timeout | `requestAnalysis` and `requestAssumptions` in `lib/client.ts`: 45 s `AbortController` timeout and fetch failure produce friendly `AnalysisError` messages |
+| Rate limit exceeded | `lib/rateLimit.ts` returns 429 with a friendly message and `Retry-After`; both AI routes check it before parsing/calling the provider. Best-effort only because serverless instances do not share memory |
+| Missing API key or model | AI routes return 503 with `NO_KEY` / `NO_MODEL` and a plain message; Ask AI falls back to starter options with a notice |
+| Malformed model output | Zod `AiResult` / `AiAssumptionsResult` parse fails; `/api/analyze` retries up to 3 attempts and `/api/assume` up to 2, then returns 502 |
+| Ask AI failures | `handleSuggest` catches errors, shows deterministic starter options and a notice |
+| Demo-mode answer check | Only the sample’s stored practice reply can be verified; other text shows a message explaining live AI is required |
 | Blocked/full `localStorage` | `loadState` / `saveState` / `clearState` in `lib/storage.ts` all wrapped in `try/catch`; save failures surface as “Not saved — browser storage is unavailable” |
-| Corrupt/old saved state | `SavedState.safeParse` rejects it and `loadState` returns `null` |
+| Corrupt/old saved state | `SavedState.safeParse` rejects it and `loadState` returns `null` (`briefready:v2` includes optional `suggestedProposals` defaulting to `[]`) |
 | Unknown sample id in URL | `getSample` returns `undefined`; app falls back to saved state / landing |
 | No date in request | Verified by tests that the brief never gains a date; Missing deadline is added by code |
-| Hostile instructions in the request | System prompt treats request as data; quote check and wording checks are independent of the model’s opinion; shown uncovered by coverage view |
+| Hostile instructions in the request | System prompt treats request as data; quote and wording checks are independent of the model’s opinion; coverage view shows the hostile sentence uncovered. This reduces risk but does not prove injection cannot influence the model |
+| Extension-injected DOM attributes | `app/layout.tsx` pre-hydration script strips `bis_skin_checked` and `bis_register`; `suppressHydrationWarning` on `<body>` |
 
-## 5. Live-mode evaluation (needs a real key — to complete)
+## 5. Live-mode evaluation (planned)
 
-The automated tests cannot judge how a **real** Gemini model behaves. Once `GEMINI_API_KEY` and `GEMINI_MODEL` are configured, run all 20 samples’ request texts through live mode and record how often the model’s raw output needed the verification layer.
+The automated tests cannot judge how a **real** Gemini model behaves. Live AI is configured on the deployment, but no live-model benchmark results have been recorded yet.
 
 | Metric | How to measure | Result |
 | --- | --- | --- |
-| Requests analysed live | 20 sample texts (or 20 real anonymised requests) | `[FILL IN]` |
-| Points proposed by the model | Count raw items (would need a debug view or temporary logging that does **not** log text) | `[FILL IN]` |
-| Points dropped because the quote was not in the request | Count dropped items | `[FILL IN]` |
-| Confirmed points downgraded by the code (tentative/vague/negation/conflict) | Count downgrades | `[FILL IN]` |
-| Conflicts found by the model vs verified by code | Count | `[FILL IN]` |
-| Expected labels matched on live output | Compare with the notebook expectations | `[FILL IN]` |
-| Latency per analysis | Time from click to workspace | `[FILL IN]` |
-| Failure/retry rate | 502 responses | `[FILL IN]` |
+| Requests analysed live | 20 sample texts (or 20 real anonymised requests) | Not yet collected |
+| Points proposed by the model | Count raw items (would need a debug view or temporary logging that does **not** log text) | Not yet collected |
+| Points dropped because the quote was not in the request | Count dropped items | Not yet collected |
+| Confirmed points downgraded by the code (tentative/vague/negation/conflict) | Count downgrades | Not yet collected |
+| Conflicts found by the model vs verified by code | Count | Not yet collected |
+| Expected labels matched on live output | Compare with the notebook expectations | Not yet collected |
+| Latency per analysis | Time from click to workspace | Not yet collected |
+| Failure/retry rate | 502 responses | Not yet collected |
 
 **Note:** do not add logging of request text to measure this. If instrumentation is needed, log counts only, and remove it afterwards.
 
-## 6. User testing results (to complete)
+## 6. User testing results (planned)
 
-Run the interviews in `01-problem-and-evidence.md` and record results here.
+No user interviews or task-based tests have been conducted yet. Run the interviews in `01-problem-and-evidence.md` and record results here when they exist.
 
 ### Task-based test (optional, 5 users)
 
 Give each participant these tasks with the demo:
 1. “This is a request from a client. Find out what is actually confirmed and what isn’t.” (observe whether they read the quotes)
-2. “Send the client three questions that matter most.” (observe whether they use the question order or rewrite)
+2. “Send the client three questions that matter most.” (observe whether they use the question order)
 3. “The client replied — update the brief without losing anything that was still true.” (use the practice reply on `vague-bakery` or `contradictory-portfolio`)
 
 | Participant | Task 1 | Task 2 | Task 3 | Label they disagreed with | Quote |
 | --- | --- | --- | --- | --- | --- |
-| P1 | `[done / partial / stuck]` | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
-| P4 | | | | | |
-| P5 | | | | | |
+| P1 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| P2 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| P3 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| P4 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| P5 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
 
 ### Findings and changes
 
-- **Top 3 usability problems observed:** `[FILL IN]`
-- **Labels users disagreed with:** `[FILL IN]`
-- **Changes made as a result:** `[FILL IN]`
-- **Changes considered and rejected (and why):** `[FILL IN]`
-- **What we would measure next:** `[FILL IN]`
+- **Top 3 usability problems observed:** Not yet collected
+- **Labels users disagreed with:** Not yet collected
+- **Changes made as a result:** Not yet collected
+- **Changes considered and rejected (and why):** Not yet collected
+- **What we would measure next:** Not yet collected

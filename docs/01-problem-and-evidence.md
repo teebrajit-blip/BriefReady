@@ -44,7 +44,7 @@ We want to be honest about what is known at each stage.
 
 - **20 representative test requests** in the test notebook (`/samples`, `lib/samples/`), each with expected labels defined in its fixture (the labels the output should have), covering the situations the problem statement talks about: vague and tentative wording, contradictions, Hinglish, typos, negations, missing topics, a prompt-injection attempt, and complete requests.
 - **Automated checks** that the expected labels hold for all 20 requests (`tests/samples.test.ts`) and that the verification rules behave correctly on fixed AI output (`tests/analyse.test.ts`). See `05-evaluation.md`.
-- **The failure mode in the wild**: the initial interviews/observations should be included here. If no interviews have been done yet, say so rather than implying evidence exists.
+- **The failure mode in the wild:** Not yet collected. No interviews or observations have been recorded yet.
 
 ### Needs real people (to complete)
 
@@ -69,28 +69,30 @@ The problem statement above is a hypothesis until people who write client reques
 
 **After the call (within 24 hours):** fill in one row in the evidence log and write down anything that contradicted our assumptions. Note which parts of the guide were confusing.
 
-## Evidence log (template)
+## Evidence log
+
+No interviews have been recorded yet.
 
 | # | Date | Participant (role only, no names) | Setting | What they said (2–3 lines) | Label they disagreed with | Feature requested | Contradicts our hypothesis? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `[DATE]` | `[e.g. freelance web designer, 2 yrs]` | `[own request / sample]` | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
-| 6 | | | | | | | |
-| 7 | | | | | | | |
-| 8 | | | | | | | |
+| 1 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| 2 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| 3 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| 4 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| 5 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| 6 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| 7 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
+| 8 | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected | Not yet collected |
 
-## Summary of findings (write after the interviews)
+## Summary of findings
 
-- **Number of interviews:** `[N]`
-- **How many had a vague or incomplete client request story?** `[N]` of `[N]`
-- **Current workarounds seen:** `[e.g. manual questions, ChatGPT + editing, nothing]`
-- **Labels participants disagreed with most:** `[e.g. “modern and clean” marked Unclear — agreed; “gallery of cakes” marked Unclear — two participants thought it was clear enough to keep as a question rather than a fact]`
-- **Most requested change:** `[e.g. “let me send questions from WhatsApp”]`
-- **What surprised us / contradicted the hypothesis:** `[write honestly, even if it weakens the case]`
-- **Changes made to the app because of these interviews:** `[e.g. tuned VAGUE list, changed order of questions, fixed copy]`
+- **Number of interviews:** Not yet collected
+- **How many had a vague or incomplete client request story?** Not yet collected
+- **Current workarounds seen:** Not yet collected
+- **Labels participants disagreed with most:** Not yet collected
+- **Most requested change:** Not yet collected
+- **What surprised us / contradicted the hypothesis:** Not yet collected
+- **Changes made to the app because of these interviews:** Not yet collected
 
 ## Problem statement (final wording for a submission form)
 
