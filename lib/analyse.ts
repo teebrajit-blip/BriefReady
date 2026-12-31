@@ -119,7 +119,8 @@ export function analyse(
 
     // 2. Anything doubtful cannot stay confirmed.
     const sentence = sentences.find((s) => s.includes(quote)) ?? quote;
-    const negatedMismatch = hasNegation(quote) && !hasNegation(text);
+    const clause = sentence.split(/[,;:]|\bbut\b/).find((c) => c.includes(quote)) ?? quote;
+    const negatedMismatch = hasNegation(clause) && !hasNegation(text);
     const inConflict = conflicts.some(
       (c) => quotesTouch(rawQuote, c.quoteA) || quotesTouch(rawQuote, c.quoteB),
     );

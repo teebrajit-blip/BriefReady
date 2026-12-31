@@ -196,6 +196,38 @@ describe("negations", () => {
     expect(byText(out, "Login required")?.status).toBe("unclear");
   });
 
+  test("a short quote inside a negated sentence is downgraded", () => {
+    const out = analyse(
+      [raw({ text: "Login", quote: "login" })],
+      "We do not need login.",
+    );
+    expect(byText(out, "Login")?.status).toBe("unclear");
+  });
+
+  test("negation in the same clause as the quote is downgraded", () => {
+    const out = analyse(
+      [raw({ text: "Payment gateway", quote: "payment gateway" })],
+      "I want a site, but no payment gateway.",
+    );
+    expect(byText(out, "Payment gateway")?.status).toBe("unclear");
+  });
+
+  test("a negated date with a positive claim is downgraded", () => {
+    const out = analyse(
+      [raw({ text: "Deadline 5 March", quote: "5 March", topic: "deadline", category: "date" })],
+      "Deadline is not 5 March.",
+    );
+    expect(byText(out, "Deadline 5 March")?.status).toBe("unclear");
+  });
+
+  test("negation in a different clause does not downgrade a positive requirement", () => {
+    const out = analyse(
+      [raw({ text: "Blog", quote: "a blog" })],
+      "No ads, but we need a blog.",
+    );
+    expect(byText(out, "Blog")?.status).toBe("confirmed");
+  });
+
   test("'not only ... but also' does not trigger a false downgrade", () => {
     const out = analyse(
       [
