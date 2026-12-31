@@ -1570,7 +1570,7 @@ code {
 }
 
 .stage-tab.is-active .stage-tab-count {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--primary-dark);
 }
 
@@ -2145,7 +2145,7 @@ code {
 
 .proposal-side.proposal-new {
   border-color: var(--confirmed-line);
-  background: #f6fef9;
+  background: var(--confirmed-bg);
 }
 
 .proposal-side-label {
