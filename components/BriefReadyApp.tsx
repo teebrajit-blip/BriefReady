@@ -661,15 +661,9 @@ export default function BriefReadyApp() {
     setChecked((prev) => ({ ...prev, [id]: on }));
   }
 
-  if (!hydrated) {
-    return (
-      <div className="app-loading shell" role="status" aria-live="polite">
-        <span className="spinner spinner-dark" aria-hidden="true" />
-        <span>Opening BriefReady…</span>
-      </div>
-    );
-  }
-
+  // Render the landing page on the server and on the first client frame. The
+  // mount effect above then restores a saved draft/workspace (if any) and the
+  // save effect stays paused until hydration finishes.
   if (phase === "input") {
     return (
       <div className="app-frame">

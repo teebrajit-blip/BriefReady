@@ -147,7 +147,7 @@ Normalisation (`norm`) lowercases, converts curly quotes to straight quotes, and
 
 ### 7. State and hydration (`BriefReadyApp`)
 
-- Hydration starts with `hydrated = false` and a placeholder, then a mount effect loads `?sample=<id>` (if present) or saved state (`briefready:v2`), and cleans the sample query with `history.replaceState`.
+- Hydration starts with `hydrated = false` and the landing page rendered, then a mount effect loads `?sample=<id>` (if present) or saved state (`briefready:v2`), and cleans the sample query with `history.replaceState`. The save effect does nothing until `hydrated` is true, so the empty initial landing cannot overwrite a saved draft.
 - `analysisMode` (`"live" | "demo"`) is persisted and shown prominently in the review bar, so a reloaded demo is never mistaken for live output. The saved shape includes `answers`, `proposals` and `suggestedProposals`; the current stage is UI state and resets to Points after a reload.
 - `Storage` writes are skipped in the initial empty state; `Clear` confirms, wipes state and calls `clearState()`.
 - Theme is handled separately by `ThemeToggle` and a small init script in `app/layout.tsx`, stored under `briefready:theme` so the saved workspace is unaffected.
@@ -155,7 +155,7 @@ Normalisation (`norm`) lowercases, converts curly quotes to straight quotes, and
 ## Next.js specifics
 
 - `next.config.ts` enables `cacheComponents` and `partialPrefetching`. Because of `cacheComponents`, the API routes must not declare `export const runtime`; they use Node.js by default.
-- The home page is a client component reading `window.location.search` inside an effect (not `useSearchParams`) so the page can stay statically prerendered, avoiding a hydration mismatch. It shows a loading state until saved state/sample loading completes.
+- The home page is a client component that server-renders the landing page (so a plain HTML fetch sees the real content) and reads `window.location.search` plus saved state inside a mount effect (not `useSearchParams`), avoiding a hydration mismatch. A saved draft or workspace replaces the landing content after hydration; saving stays paused until then.
 - `/samples` is a server component.
 - Fonts (Geist, Geist Mono) are loaded through `next/font/google`, so they are self-hosted at build time. There is no runtime font request to Google.
 - `/api/status` is dynamic (`connection()`), so the build does not bake in the environment’s live-AI status.
