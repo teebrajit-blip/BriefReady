@@ -147,3 +147,4 @@ export default function ItemCard({ item, active, onActivate, onSaveText }: Props
     </li>
   );
 }
+

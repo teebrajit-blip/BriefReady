@@ -31,3 +31,4 @@ This folder holds the written material for submitting and presenting BriefReady.
 | Final AI-disclosure wording in the team's own words | Drafted in `07-ai-assistance-disclosure.md`; the project owner will rewrite the personal statement |
 
 Human-only items (interviews, user-testing results, manual QA/live-model evaluation, accessibility checks and final sign-off) are recorded as **Not yet collected** until a real person completes them. They cannot be filled in honestly by an automated build.
+

@@ -154,3 +154,4 @@ export type SuggestedProposal = {
 };
 
 export const MAX_REQUEST_CHARS = 5000;
+

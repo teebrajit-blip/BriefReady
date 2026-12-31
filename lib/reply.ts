@@ -104,3 +104,4 @@ export function pruneResolvedConflicts(
     return stillOpenA || stillOpenB;
   });
 }
+

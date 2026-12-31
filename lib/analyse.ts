@@ -167,3 +167,4 @@ export function verifyAll(
   const items = analyse(raw.items, request, conflicts);
   return { items, conflicts };
 }
+

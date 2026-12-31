@@ -135,3 +135,4 @@ export default function AppSidebar({ active, workspace }: Props) {
     </aside>
   );
 }
+

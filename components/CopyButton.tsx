@@ -84,3 +84,4 @@ export default function CopyButton({ text, label, disabled = false, compact = fa
     </button>
   );
 }
+

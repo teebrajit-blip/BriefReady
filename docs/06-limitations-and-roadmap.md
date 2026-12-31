@@ -68,3 +68,4 @@ Ordered roughly by value per effort.
 11. **Reply history:** keep accepted and rejected changes per reply so the brief can show where each fact came from.
 12. **Project list:** save several briefs locally with names, still in the browser.
 13. **Brief length and tone options:** keep the fixed headings but allow short/standard detail levels (still template-written, never AI-written).
+

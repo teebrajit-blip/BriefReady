@@ -119,3 +119,4 @@ On the Questions stage, every topic question (not conflict questions or `other`)
 - **Checklist ticks** are stored per point id, so they survive re-renders and reloads.
 - **New request** returns to the input with the text still there, so it can be tweaked; **Clear** asks for confirmation and wipes text, state and saved data.
 - **Theme:** the light/dark toggle updates the page immediately and saves the choice under `briefready:theme`.
+

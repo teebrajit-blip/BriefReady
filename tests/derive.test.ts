@@ -547,3 +547,4 @@ describe("checklist", () => {
     expect(formatChecklist([], {})).toBe("");
   });
 });
+

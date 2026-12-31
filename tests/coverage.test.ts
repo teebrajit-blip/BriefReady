@@ -139,3 +139,4 @@ describe("buildSegments", () => {
     expect(withoutActive.find((s) => s.text === "Home page")?.active).toBe(false);
   });
 });
+

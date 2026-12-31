@@ -71,3 +71,4 @@ export default function ThemeToggle({ variant = "compact" }: Props) {
     </button>
   );
 }
+

@@ -61,3 +61,4 @@ export default function BriefEditor({ briefText, edited, outOfDate, onChange, on
     </div>
   );
 }
+

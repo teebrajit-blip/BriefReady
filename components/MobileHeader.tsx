@@ -47,3 +47,4 @@ export default function MobileHeader({ active, onNewBrief }: Props) {
     </header>
   );
 }
+

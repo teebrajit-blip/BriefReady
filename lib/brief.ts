@@ -99,3 +99,4 @@ export function formatChecklist(
 export function topicLabel(topic: Topic): string {
   return TOPIC_LABELS[topic];
 }
+

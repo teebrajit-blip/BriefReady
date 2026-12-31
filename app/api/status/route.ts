@@ -9,3 +9,4 @@ export async function GET() {
   const live = Boolean(process.env.GEMINI_API_KEY?.trim() && process.env.GEMINI_MODEL?.trim());
   return Response.json({ live }, { headers: { "Cache-Control": "no-store" } });
 }
+

@@ -71,3 +71,4 @@ describe("rateLimitResponse", () => {
     expect(data.error).toContain("42 seconds");
   });
 });
+

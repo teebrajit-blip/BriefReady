@@ -62,3 +62,4 @@ export type Sample = {
   ai: { items: RawItem[]; conflicts?: RawConflict[] };
   reply?: DemoReply;
 };
+

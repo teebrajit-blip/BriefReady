@@ -118,3 +118,4 @@ export async function POST(req: Request) {
 
   return Response.json({ error: "Analysis failed. Please try again." }, { status: 502 });
 }
+

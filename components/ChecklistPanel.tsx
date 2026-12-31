@@ -57,3 +57,4 @@ export default function ChecklistPanel({ entries, checked, onCheck }: Props) {
     </div>
   );
 }
+

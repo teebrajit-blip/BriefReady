@@ -93,3 +93,4 @@ export function clearState(): void {
     // Nothing else we can do; the in-memory state is still cleared.
   }
 }
+

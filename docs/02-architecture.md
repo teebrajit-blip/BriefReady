@@ -181,3 +181,4 @@ Normalisation (`norm`) lowercases, converts curly quotes to straight quotes, and
 - Both AI routes apply the best-effort per-IP limit in `lib/rateLimit.ts` (10 requests/minute shared across both routes) before parsing/calling the provider; serverless instances do not share this in-memory map, so it is not a strict global limit.
 - Error logging contains only the error class name, attempt number and sometimes HTTP status — never request text or model output.
 - React escapes all rendered request text; the only HTML built from user text is React elements (no `dangerouslySetInnerHTML`).
+

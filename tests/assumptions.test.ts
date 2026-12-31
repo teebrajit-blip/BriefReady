@@ -120,3 +120,4 @@ describe("Suggest an answer proposals", () => {
     expect(formatted).toContain("We suggest 2 weeks. Does that work?");
   });
 });
+

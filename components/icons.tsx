@@ -235,3 +235,4 @@ export function BrandMark({ size = 30 }: { size?: number }) {
     </svg>
   );
 }
+

@@ -53,3 +53,4 @@ The project owner (Teebrajit Kalita) chose the project's scope and main features
 ## Statement (short form for a submission form — draft for the owner to rewrite)
 
 > AI assistance was used to build BriefReady. The owner directed OpenCode (DeepSeek V4.1 Flash) to build the app, including code, interface, tests, documentation drafts and deployment; Claude (Anthropic) was used to analyse the problem statement, build guide with starter code, proposal PDF, code review, list of fixes and wording answers; and the Google Gemini API is used at runtime to extract requirements and conflicts and to suggest answers in “Ask AI”. All Gemini output is verified by code before display, and Ask AI suggestions remain **To be confirmed** until the client replies and the answer is verified. The Gemini API key was supplied by the project owner. No interviews or user-testing results were produced by AI.
+

@@ -107,3 +107,4 @@ export default function ProposalCard({ proposal, oldItems, onAccept, onReject }:
     </article>
   );
 }
+

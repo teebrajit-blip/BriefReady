@@ -123,3 +123,4 @@ BriefReady aims to be usable by keyboard, screen reader and on a small phone. Th
 | Colour contrast of status chips, muted text, legends | Contrast checker | Not yet collected |
 | 200% zoom and 360 px viewport | Browser zoom + device toolbar | Not yet collected |
 | Reduced motion | OS setting enabled | Not yet collected |
+

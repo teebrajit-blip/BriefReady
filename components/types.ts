@@ -2,3 +2,4 @@
 export type Stage = "request" | "points" | "brief" | "questions" | "checklist";
 export type AnalysisMode = "live" | "demo";
 export type SaveStatus = "idle" | "saved" | "unavailable";
+

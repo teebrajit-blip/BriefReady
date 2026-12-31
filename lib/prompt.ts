@@ -58,3 +58,4 @@ Rules:
 
 Return JSON only, in this shape:
 {"suggestions":[{"topic":"...","options":[{"category":"...","text":"...","reason":"..."}]}]}`;
+

@@ -293,3 +293,4 @@ AI coding assistance was used to help build this project. The full disclosure, i
 - The design decisions (code verifies AI output, code owns Missing, fixed templates, accept-only reply changes) were set by the project owner and encoded in tests.
 - All automated checks (TypeScript, ESLint, Vitest, production build) were run in this repository; human user testing and final review are still required and marked in the docs.
 - The app itself uses the Google Gemini API at runtime only for live extraction; the model never writes the brief, never decides what is Missing, and its output is verified in code before display.
+

@@ -75,3 +75,4 @@ On the workspace:
 | Why can’t I just edit the question or paste the reply into the request? | Questions are read-only so their priority order and wording stay consistent; answers go in the box under each question. Pasting a reply into the request would lose the before/after proposals, accepting changes one by one, automatic question removal and conflict pruning. |
 | Does Ask AI make its answer Confirmed? | No. It is labelled **AI suggestion**; accepting one only saves **Proposed, awaiting client** and the brief stays **To be confirmed** until the client replies and that answer is verified. |
 | What doesn’t it do yet? | No accounts, sync, export or share link; wording checks are heuristics; models can still miss contradictions; rate limiting is best-effort in-memory only. See `06-limitations-and-roadmap.md`. |
+
