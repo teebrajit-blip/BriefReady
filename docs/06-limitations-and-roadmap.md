@@ -31,7 +31,7 @@ We list these plainly because BriefReady’s whole value is honesty about what i
 
 ### Operations and security
 
-- **No rate limiting, authentication or CAPTCHA** on `/api/analyze`. Any public deployment with a live key can be abused to spend API quota. Add a rate limit (e.g. per-IP token bucket) and possibly a cap before promoting the URL widely.
+- **Rate limiting is best-effort only.** `/api/analyze` and `/api/assume` share an in-memory limit of 10 requests per minute per IP, but serverless instances do not share memory, so the effective limit can be higher and it resets when an instance restarts. There is still no authentication or CAPTCHA, and a determined caller could spend API quota.
 - **No formal privacy review** (GDPR/DPDP/CCPA). Live text goes to Google Gemini; users are told this in three places, but there is no DPA, retention statement or age policy.
 - **`localStorage` is unencrypted** and readable by anyone using the same browser profile.
 - **The API key must be configured correctly.** If it is exposed through a misconfigured host or a `NEXT_PUBLIC_` variable, the privacy promise breaks; the code avoids this, but deployment configuration is outside the code’s control.
@@ -52,7 +52,7 @@ Ordered roughly by value per effort.
 ### Next (before wider sharing)
 
 1. **Complete user testing** (5–8 interviews) and the live-mode evaluation; publish the results in `05-evaluation.md` and tune wording lists or prompt only where evidence supports it.
-2. **Rate limiting** on `/api/analyze` plus a request-size cap at the platform level.
+2. **Shared rate limiting** (e.g. Upstash Redis or Vercel WAF) for the AI routes, plus a request-size cap at the platform level.
 3. **Accessibility audit** (axe + Lighthouse + one screen-reader pass) and fix findings, including full tab keyboard behaviour.
 4. **Browser matrix pass** on Firefox and Safari, especially clipboard fallback and `localStorage` error handling.
 5. **Live deployment** with real env vars and a documented privacy check (no key in the client bundle or responses).

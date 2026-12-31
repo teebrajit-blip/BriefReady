@@ -73,4 +73,4 @@ On the workspace:
 | Why isn’t a tempting feature in the brief? | The brief is built only from Confirmed points by a fixed template; there is no second AI pass. |
 | What data leaves my device? | Only live analysis sends text to our server, which forwards it to Google Gemini. Demo mode stays in the browser. The key stays on the server, and text is never logged. |
 | Why can’t I just copy the reply and paste it into the request? | You could, but then you would lose the before/after comparison, the option to accept changes one by one, and the conflict pruning that keeps the brief consistent. |
-| What doesn’t it do yet? | No accounts, sync, export or share link; wording checks are heuristics; models can still miss contradictions; no rate limiting yet. See `06-limitations-and-roadmap.md`. |
+| What doesn’t it do yet? | No accounts, sync, export or share link; wording checks are heuristics; models can still miss contradictions; rate limiting is best-effort in-memory only. See `06-limitations-and-roadmap.md`. |

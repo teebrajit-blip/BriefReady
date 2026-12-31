@@ -2,6 +2,7 @@ import { setDefaultResultOrder } from "node:dns";
 import { GoogleGenAI } from "@google/genai";
 import { verifyAll } from "@/lib/analyse";
 import { SYSTEM } from "@/lib/prompt";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rateLimit";
 import { AiResult, MAX_REQUEST_CHARS } from "@/lib/schema";
 
 // On machines where IPv6 is advertised but does not actually route, waiting
@@ -39,6 +40,11 @@ function getClient(apiKey: string): GoogleGenAI {
  * The API key never leaves the server. Request text is never logged.
  */
 export async function POST(req: Request) {
+  const limit = checkRateLimit(getClientIp(req));
+  if (!limit.allowed) {
+    return rateLimitResponse(limit.retryAfterSeconds);
+  }
+
   const body = await req.json().catch(() => null);
   const text = typeof body?.text === "string" ? body.text.trim() : "";
 

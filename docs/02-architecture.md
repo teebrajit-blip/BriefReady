@@ -139,7 +139,7 @@ Normalisation (`norm`) lowercases, converts curly quotes to straight quotes, and
 | Verification in code, not in the prompt | Prompts can be talked around; code checks cannot | Heuristic word lists can mislabel unusual phrasing; mitigated by showing quotes for every point |
 | Model never asked for Missing topics | Removes a whole class of invented requirements | Missing topics are limited to the fixed checklist |
 | Brief written by a template, not by the model | Output is fully determined by points the user can see and edit | Less fluent prose than a generated summary; users can hand-edit |
-| One endpoint, no auth, no rate limiting | This is a prototype without accounts | Must add rate limiting before public launch |
+| Stateless AI routes with best-effort in-memory rate limiting, no auth | This is a prototype without accounts | Serverless instances do not share memory, so the 10 requests/minute/IP limit is not strict |
 | Demo mode ships canned raw AI output | Reviewers can test the full flow with no key or network, and the verification code still runs | Demo is not a live model call; clearly labelled everywhere |
 | State in `localStorage` | No backend storage, privacy-friendly | Per-browser only; no sharing or sync |
 | Correct status retained for edited points | The user controls wording, not the evidence | A user can rewrite an Unclear point without changing its status; the label stays honest |

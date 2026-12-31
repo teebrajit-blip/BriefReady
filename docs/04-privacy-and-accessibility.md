@@ -48,7 +48,7 @@ The request body to `/api/analyze` contains only `{ text }`. It is validated to 
 
 - **`localStorage` is not encrypted.** Anyone with access to the same browser profile can read saved text. “Clear” removes it.
 - **The server is stateless**, but hosting infrastructure may keep standard access logs. The app itself does not log text.
-- **No rate limiting or auth** on `/api/analyze`; a public deployment could be abused to spend API quota. Add rate limiting before promoting a public URL widely.
+- **Rate limiting is best-effort only.** Both AI routes share an in-memory limit of 10 requests per minute per IP, but serverless instances do not share memory, so a caller can exceed it. There is no authentication or CAPTCHA.
 - **Clipboard:** copy buttons write to the system clipboard; on shared computers the copied text stays there.
 
 ---

@@ -2,6 +2,7 @@ import { setDefaultResultOrder } from "node:dns";
 import { GoogleGenAI } from "@google/genai";
 import { normalizeAssumptions } from "@/lib/assumptions";
 import { ASSUME_SYSTEM } from "@/lib/prompt";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rateLimit";
 import {
   AiAssumptionsResult,
   MAX_REQUEST_CHARS,
@@ -33,6 +34,11 @@ function getClient(apiKey: string): GoogleGenAI {
  * Called only when the user explicitly turns on the "Ask AI" switch.
  */
 export async function POST(req: Request) {
+  const limit = checkRateLimit(getClientIp(req));
+  if (!limit.allowed) {
+    return rateLimitResponse(limit.retryAfterSeconds);
+  }
+
   const body = await req.json().catch(() => null);
   const text = typeof body?.text === "string" ? body.text.trim() : "";
   const rawTopics = Array.isArray(body?.topics) ? body.topics : [];

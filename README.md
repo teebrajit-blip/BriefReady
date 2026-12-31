@@ -162,7 +162,7 @@ For deployment, provide the key as a server-side environment variable (Vercel: P
 - **One language of heuristics.** Hedging/vagueness lists cover English and common Hinglish words; other languages rely on the model marking points Unclear itself and on the quote check.
 - **Quote matching is literal after normalisation** (case, curly quotes, whitespace). A model that paraphrases instead of quoting causes a point to be dropped rather than shown. This is safe, but it can lose real requirements.
 - **A missing quote removes the point.** There is no fallback second pass that re-asks for the quote of a dropped point.
-- **Live mode needs a Gemini key** and sends text to a third party; free tiers have rate limits, and the route does not implement its own rate limiting or auth. Before a public launch, add rate limiting.
+- **Live mode needs a Gemini key** and sends text to a third party. The AI routes have a best-effort in-memory limit of 10 requests per minute per IP, but serverless instances do not share memory, so it can be exceeded; there is no authentication or CAPTCHA.
 - **Storage is per-browser, not per-account.** There is no login, sync or multi-device support; clearing site data loses saved work.
 - **Reply loop covers one reply at a time** and compares by topic; multiple replies can be processed one after another, but older reply text is not kept as history.
 - **Brief template is fixed** to the nine topics; custom sections are not supported.
@@ -174,7 +174,7 @@ For deployment, provide the key as a server-side environment variable (Vercel: P
 2. **Share/export** — download the brief as Markdown/PDF, and an optional read-only link (deliberately left out until there is a privacy story for server-side storage).
 3. **Better contradiction checking** — per-topic numeric/date extraction (two amounts, two dates) as a second, deterministic detector on top of the model’s pairs.
 4. **More languages** — localised question templates and expanded hedge lists (Hindi/Hinglish first).
-5. **Rate limiting and abuse protection** on `/api/analyze` before opening live mode to the public.
+5. **Shared rate limiting and abuse protection** (e.g. Upstash Redis or Vercel WAF) for `/api/analyze` and `/api/assume`.
 6. **Accessibility audit** with axe and a screen reader; fix whatever it finds.
 7. **Per-topic reply history** so accepted changes can be traced back to the reply that caused them.
 
