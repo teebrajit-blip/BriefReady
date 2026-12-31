@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BrandMark, IconBookOpen, IconPlus } from "./icons";
+import ThemeToggle from "./ThemeToggle";
 
 type Props = {
   active: "new" | "samples" | "workspace";
@@ -41,6 +42,7 @@ export default function MobileHeader({ active, onNewBrief }: Props) {
           <IconBookOpen size={15} />
           Test notebook
         </Link>
+        <ThemeToggle variant="compact" />
       </nav>
     </header>
   );

@@ -62,6 +62,138 @@
   color-scheme: light;
 }
 
+:root[data-theme="dark"] {
+  --bg: #0c111d;
+  --surface: #131a2a;
+  --surface-2: #182135;
+  --surface-3: #1f2a44;
+  --border: #26324a;
+  --border-strong: #374766;
+
+  --text: #f2f4f7;
+  --text-2: #d0d5dd;
+  --muted: #98a2b3;
+  --muted-2: #7a8699;
+
+  --primary: #818cf8;
+  --primary-dark: #a5b4fc;
+  --primary-soft: rgba(99, 102, 241, 0.16);
+  --primary-line: rgba(129, 140, 248, 0.4);
+
+  --confirmed: #6ce9a6;
+  --confirmed-bg: rgba(18, 183, 106, 0.14);
+  --confirmed-line: rgba(50, 213, 131, 0.35);
+  --confirmed-mark: #32d583;
+
+  --unclear: #fdb022;
+  --unclear-bg: rgba(247, 144, 9, 0.14);
+  --unclear-line: rgba(253, 176, 34, 0.35);
+  --unclear-mark: #f79009;
+
+  --missing: #fda29b;
+  --missing-bg: rgba(240, 68, 56, 0.14);
+  --missing-line: rgba(249, 112, 102, 0.35);
+  --missing-mark: #f97066;
+
+  --danger: #fda29b;
+  --danger-bg: rgba(240, 68, 56, 0.14);
+  --danger-line: rgba(249, 112, 102, 0.35);
+
+  --reply: #7cd4fd;
+  --reply-bg: rgba(14, 165, 233, 0.14);
+  --reply-line: rgba(56, 189, 248, 0.35);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 14px 30px -14px rgba(0, 0, 0, 0.65);
+
+  color-scheme: dark;
+}
+
+/* Dark theme overrides for elements that used tinted light backgrounds */
+:root[data-theme="dark"] .mobile-header {
+  background: rgba(19, 26, 42, 0.92);
+}
+
+:root[data-theme="dark"] .side-link.is-active .side-count {
+  background: rgba(129, 140, 248, 0.22);
+  color: var(--primary-dark);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+
+:root[data-theme="dark"] .swatch-uncovered,
+:root[data-theme="dark"] .quote-mark.is-uncovered,
+:root[data-theme="dark"] .uncovered-text {
+  background: rgba(247, 144, 9, 0.16);
+}
+
+:root[data-theme="dark"] .quote-mark:hover {
+  background: rgba(99, 102, 241, 0.26);
+}
+
+:root[data-theme="dark"] .quote-mark.is-active {
+  background: rgba(99, 102, 241, 0.38);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.35);
+}
+
+:root[data-theme="dark"] .item-card.item-missing,
+:root[data-theme="dark"] .question-card.is-conflict {
+  background: rgba(240, 68, 56, 0.08);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-toggle-sidebar {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 8px 11px;
+  margin-bottom: 10px;
+}
+
+.theme-toggle-compact {
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
 *,
 *::before,
 *::after {

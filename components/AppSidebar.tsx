@@ -15,6 +15,7 @@ import {
   IconShield,
 } from "./icons";
 import type { Stage } from "./types";
+import ThemeToggle from "./ThemeToggle";
 
 export type SidebarTarget = Stage;
 
@@ -119,6 +120,7 @@ export default function AppSidebar({ active, workspace }: Props) {
       ) : null}
 
       <div className="sidebar-foot">
+        <ThemeToggle variant="sidebar" />
         <div className="sidebar-note">
           <p className="sidebar-note-title">
             <IconShield size={15} />

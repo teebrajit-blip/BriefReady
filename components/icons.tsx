@@ -195,6 +195,23 @@ export function IconBookOpen(props: IconProps) {
   );
 }
 
+export function IconSun(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+    </svg>
+  );
+}
+
+export function IconMoon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M20.2 14.4A8.5 8.5 0 019.6 3.8a8.5 8.5 0 1010.6 10.6z" />
+    </svg>
+  );
+}
+
 export function BrandMark({ size = 30 }: { size?: number }) {
   return (
     <svg

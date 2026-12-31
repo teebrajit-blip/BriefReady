@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "./icons";
+import ThemeToggle from "./ThemeToggle";
 
 export default function SiteHeader() {
   return (
@@ -14,6 +15,7 @@ export default function SiteHeader() {
           <Link href="/samples" className="nav-link">
             Test notebook
           </Link>
+          <ThemeToggle variant="compact" />
         </nav>
       </div>
     </header>
