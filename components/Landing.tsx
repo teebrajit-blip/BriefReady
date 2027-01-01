@@ -71,7 +71,7 @@ export default function Landing({
           <p className="eyebrow">New brief</p>
           <h1 className="page-title">Turn a client request into a brief you can trust.</h1>
           <p className="page-lead">
-            Paste a client's message and let BriefReady organise every requirement into <strong>Confirmed</strong>,{" "}
+            Paste a client&apos;s message and let BriefReady organise every requirement into <strong>Confirmed</strong>,{" "}
             <strong>Unclear</strong> or <strong>Missing</strong> categories. Every confirmed point is backed by the client&apos;s own words.
           </p>
         </div>

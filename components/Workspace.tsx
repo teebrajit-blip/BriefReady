@@ -404,7 +404,7 @@ export default function Workspace(props: WorkspaceProps) {
                 </h2>
                 <p className="stage-sub">
                   One for each unresolved topic, written using the client&apos;s original wording.
-                  Add the client's response under the relevant question and verify it.
+                  Add the client&apos;s response under the relevant question and verify it.
                   Once you accept the update, the question is removed.
                 </p>
               </div>

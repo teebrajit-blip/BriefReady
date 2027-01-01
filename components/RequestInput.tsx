@@ -49,7 +49,7 @@ export default function RequestInput({
           <h2 id="request-title" className="panel-title">
             The client&apos;s request
           </h2>
-          <p className="panel-sub">Paste the client's original message as received. Messy notes and incomplete requests are fine.</p>
+          <p className="panel-sub">Paste the client&apos;s original message as received. Messy notes and incomplete requests are fine.</p>
         </div>
         <span className="chip chip-soft">
           <IconLock size={13} />
