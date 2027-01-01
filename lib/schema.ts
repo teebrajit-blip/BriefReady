@@ -91,6 +91,8 @@ export type Item = {
   status: Status;
   quote: string | null;
   source: Source;
+  /** True when the point was added by an accepted client reply, even after later editing. */
+  fromReply?: boolean;
 };
 
 export type Conflict = {

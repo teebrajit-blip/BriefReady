@@ -27,7 +27,7 @@ The project owner (Teebrajit Kalita) chose the project's scope and main features
 
 ## What was checked by running it
 
-- TypeScript (`npx tsc --noEmit`), ESLint (`npm run lint`), 202 Vitest tests across 7 files (`npm test`) and a production build (`npm run build`) pass in the repository.
+- TypeScript (`npx tsc --noEmit`), ESLint (`npm run lint`), 204 Vitest tests across 7 files (`npm test`) and a production build (`npm run build`) pass in the repository.
 - Browser/manual QA and live-model evaluation results are not yet collected; see `05-evaluation.md`.
 
 ## What AI did not do

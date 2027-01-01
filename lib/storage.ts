@@ -15,6 +15,7 @@ const SavedItem = z.object({
   status: z.enum(["confirmed", "unclear", "missing"]),
   quote: z.string().nullable(),
   source: z.enum(["request", "client-reply", "user-edit"]),
+  fromReply: z.boolean().optional(),
 });
 
 const SavedConflict = z.object({

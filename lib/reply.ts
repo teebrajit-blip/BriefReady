@@ -63,6 +63,7 @@ export function proposeReplyChanges(
         ...i,
         id: newId(),
         source: "client-reply",
+        fromReply: true,
       })),
     });
   }

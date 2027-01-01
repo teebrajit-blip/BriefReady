@@ -145,7 +145,7 @@ export default function Landing({
                 </span>
                 <div>
                   <strong>Questions and a checklist</strong>
-                  <p>Questions in the client&apos;s own words with an answer box under each, plus one tick box per Confirmed deliverable or feature.</p>
+                  <p>Questions in the client&apos;s own words with an answer box under each, plus one tick box per Confirmed deliverable, feature or accepted client answer.</p>
                 </div>
               </li>
             </ol>

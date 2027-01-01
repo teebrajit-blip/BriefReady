@@ -7,7 +7,7 @@
 3. **Review the points** — grouped as Confirmed, Unclear and Missing, each with its status badge, topic chip and (for quoted points) the exact client words. Clicking “Show quote in request” switches to the Request stage and highlights the matching words in the original text. A reminder above the list says: “Check that each quote really supports its point.”
 4. **Read or edit the brief** — fixed headings per topic, only Confirmed points as facts, “To be confirmed” for anything else. Every line can be edited directly in the brief editor.
 5. **Answer the questions** — one per conflict (first) and one per Unclear/Missing topic, in priority order. Questions are read-only; each has an answer box for the client’s reply, a **Verify answer** button, and a **Suggest** button for optional AI-drafted options.
-6. **Work through the checklist** — one tick box per Confirmed deliverable or feature, with a copied `- [x]` / `- [ ]` list.
+6. **Work through the checklist** — one tick box per Confirmed deliverable or feature, plus topics confirmed by accepted client answers, with a copied `- [x]` / `- [ ]` list.
 7. **Save automatically** — work is stored in the browser and survives a refresh. “Clear” wipes it after a confirmation. The workspace shows one stage at a time (Request, Points, Brief, Questions, Checklist) with a sidebar “This brief” nav on wide screens, horizontal stage tabs below 1280px, and previous/next controls in the footer. A light/dark theme toggle sits in the sidebar and mobile header.
 
 ## Core rules as the user experiences them
@@ -71,7 +71,7 @@ These were built after the core flow worked, each behind the same verification r
 
 Duplicates are not proposed. The reply goes through the same quote check, vague/tentative checks, negation check and conflict verification as the original request, so a reply cannot smuggle in a requirement the client never wrote. Labels refresh after accepting; the brief, questions and checklist update automatically.
 
-**Proven with:** `tests/reply.test.ts`, and in the browser on `contradictory-portfolio`: 6 proposals → accepting all leaves 8 Confirmed, 0 Unclear, 0 Missing, both conflicts resolved, questions 8 → 0, checklist still showing the one deliverable.
+**Proven with:** `tests/reply.test.ts`, and in the browser on `contradictory-portfolio`: 6 proposals → accepting all leaves 8 Confirmed, 0 Unclear, 0 Missing, both conflicts resolved, questions 8 → 0, checklist growing from the one initial deliverable to include the accepted reply topics.
 
 ### Improvement 2 — Contradiction detection
 

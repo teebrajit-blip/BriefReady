@@ -143,6 +143,27 @@ describe("demo reply flows", () => {
     expect(buildChecklist(items).length).toBeGreaterThan(0);
   });
 
+  test("accepted replies add newly confirmed topics to the checklist", () => {
+    const sample = SAMPLE_SET_A.find((s) => s.id === "vague-bakery")!;
+    const first = verifyAll(sample.ai, sample.request);
+    const reply = verifyAll(sample.reply!.ai, sample.reply!.request);
+    const proposals = proposeReplyChanges(first.items, reply.items);
+
+    let items = first.items;
+    expect(buildChecklist(items)).toEqual([]);
+    for (const p of proposals) items = applyProposal(items, p);
+
+    const checklist = buildChecklist(items).map((c) => c.text);
+    expect(checklist).toContain("Home, Menu and Contact pages");
+    expect(checklist).toContain("Launch by 20 January");
+    expect(checklist).toContain("Budget of ₹15,000");
+    expect(checklist).toContain("Warm, cosy style with soft colours");
+    expect(checklist).toContain("Client handles the domain; freelancer handles design and hosting");
+    expect(checklist).toContain("Approval after one round of changes");
+    // An initially Confirmed responsibility is still not a delivery checklist item.
+    expect(checklist).not.toContain("The client's cousin can share some photos");
+  });
+
   test("contradictory portfolio: the sample reply resolves both conflicts and the open topics", () => {
     const sample = SAMPLE_SET_A.find((s) => s.id === "contradictory-portfolio")!;
     const first = verifyAll(sample.ai, sample.request);
@@ -172,7 +193,13 @@ describe("demo reply flows", () => {
     expect(brief).toContain("- Budget of ₹30,000");
     expect(brief).not.toContain("10,000");
     expect(brief).toContain("- No blog needed");
-    expect(buildChecklist(items).map((c) => c.text)).toContain("Homepage, gallery and contact page");
+    const checklist = buildChecklist(items).map((c) => c.text);
+    expect(checklist).toContain("Homepage, gallery and contact page");
+    expect(checklist).toContain("Launch in March");
+    expect(checklist).toContain("Budget of ₹30,000");
+    expect(checklist).toContain("No blog needed");
+    expect(checklist).toContain("Black and white photos in a grid layout");
+    expect(checklist).toContain("Approved when the site is live and the gallery loads properly");
   });
 
   test("a conflict survives while either side is still quoted by a point", () => {

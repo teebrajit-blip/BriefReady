@@ -537,6 +537,48 @@ describe("checklist", () => {
     ]);
   });
 
+  test("also includes Confirmed points added by accepted client answers", () => {
+    const items: Item[] = [
+      item({ id: "a", text: "Home page", category: "deliverable", status: "confirmed" }),
+      item({ id: "b", text: "No login", category: "constraint", status: "confirmed" }),
+      item({
+        id: "c",
+        text: "Launch by 20 January",
+        category: "date",
+        status: "confirmed",
+        source: "client-reply",
+      }),
+      item({
+        id: "d",
+        text: "Client handles the domain",
+        category: "responsibility",
+        status: "confirmed",
+        source: "client-reply",
+      }),
+      item({
+        id: "e",
+        text: "Still vague",
+        category: "feature",
+        status: "unclear",
+        source: "client-reply",
+      }),
+      item({
+        id: "f",
+        text: "Warm colours",
+        category: "constraint",
+        status: "confirmed",
+        source: "user-edit",
+        fromReply: true,
+      }),
+    ];
+    expect(buildChecklist(items)).toEqual([
+      { id: "a", text: "Home page" },
+      { id: "c", text: "Launch by 20 January" },
+      { id: "d", text: "Client handles the domain" },
+      { id: "f", text: "Warm colours" },
+    ]);
+  });
+
   test("formatChecklist reflects ticked boxes", () => {
     const entries = [
       { id: "a", text: "Home page" },

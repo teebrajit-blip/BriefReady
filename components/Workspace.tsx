@@ -486,8 +486,8 @@ export default function Workspace(props: WorkspaceProps) {
                   Delivery checklist
                 </h2>
                 <p className="stage-sub">
-                  One tick box for every Confirmed deliverable or feature. Unclear items stay out until
-                  they are settled.
+                  One tick box for every Confirmed deliverable or feature, plus points confirmed by
+                  accepted client answers. Unclear items stay out until they are settled.
                 </p>
               </div>
               <div className="stage-actions">

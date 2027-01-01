@@ -118,7 +118,7 @@ Normalisation (`norm`) lowercases, converts curly quotes to straight quotes, and
 
 - **Brief** (`buildBrief`): intro line + one fixed heading per topic in `TOPICS` order. Confirmed points are bullets (with ` (Edited by you)` when `source === "user-edit"`); Unclear points appear as `- To be confirmed: <text>`; a topic with neither prints `- To be confirmed`. A topic that only has a Missing placeholder gets just `- To be confirmed`. Accepted AI suggestions never become facts: they appear as `- To be confirmed (Proposed, awaiting client: <text>)`. No dates, budgets or facts are ever synthesised.
 - **Questions** (`buildQuestions`): one question per verified conflict first (quoting both sides), then one per topic that still has an Unclear or Missing point, in the fixed order pages → features → deadline → content → acceptance → budget → responsibilities → design → other. Questions are read-only (no editing UI). User answers are stored per stable key (`conflict:<id>` / `topic:<topic>`), and an accepted AI suggestion changes only the copyable/preview wording to a yes/no prompt (`formatSuggestionQuestion`).
-- **Checklist** (`buildChecklist`): Confirmed points with category `deliverable` or `feature` only. Ticks are keyed by item id, and copied as GitHub-style `- [x]` / `- [ ]` lines.
+- **Checklist** (`buildChecklist`): Confirmed points with category `deliverable` or `feature`, plus every Confirmed point added by an accepted client answer (`source: "client-reply"`, retained via `fromReply` if its wording is later edited). Ticks are keyed by item id, and copied as GitHub-style `- [x]` / `- [ ]` lines.
 - **Coverage** (`computeCoverage`): sentence spans and quote ranges are computed in the original text; a sentence is “touched” if any quote range overlaps it.
 
 ### 4. Editing, layout and the brief override
@@ -135,7 +135,7 @@ Normalisation (`norm`) lowercases, converts curly quotes to straight quotes, and
    - `fills-missing` if the topic currently has a Missing placeholder (replaces missing + unclear points in that topic);
    - `resolves-unclear` if it has Unclear points (replaces the unclear ones);
    - `addition` if the topic is fully Confirmed and the incoming point is genuinely new (different text AND different quote from every confirmed point); otherwise nothing is proposed.
-3. Incoming points get `source: "client-reply"` and new ids. Nothing is applied until **Accept change**. **Reject** removes the proposal only. Proposals are listed in the **Proposed changes** panel above the questions.
+3. Incoming points get `source: "client-reply"`, `fromReply: true` and new ids. Nothing is applied until **Accept change**. **Reject** removes the proposal only. Proposals are listed in the **Proposed changes** panel above the questions.
 4. On accept: `applyProposal` removes replaced points and appends the new ones; `pruneResolvedConflicts(items, conflicts, replaced)` drops a conflict only if the accepted change removed a point touching one side *and* no remaining point touches the other side. Conflicts the change did not touch stay open. Any question whose topic or conflict is resolved is removed automatically, together with its stored answer.
 
 ### 6. Optional Ask AI suggestions

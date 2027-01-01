@@ -6,7 +6,7 @@ BriefReady takes one pasted project request and produces three things a freelanc
 
 1. **A brief** written from a fixed template — only Confirmed points appear as facts, everything else is marked “To be confirmed”.
 2. **Questions** for the client — one per topic that is still Unclear or Missing, ordered by what changes the work most, with contradictions first.
-3. **A checklist** — one tick box per Confirmed deliverable or feature.
+3. **A checklist** — one tick box per Confirmed deliverable or feature, plus topics confirmed by accepted client answers.
 
 The core idea is simple: **the AI proposes, our code verifies.** Every Confirmed point carries a quote that really exists in the request. Vague, tentative, negated or conflicting wording is downgraded to Unclear. Topics the client never mentioned are found by a fixed checklist in code — the AI cannot invent them and is never asked to. Code checks prove the quoted words exist; they do not prove the quote supports the label, so the interface reminds you to check that yourself.
 
@@ -45,7 +45,7 @@ Both values are read only on the server, inside the AI route handlers (`app/api/
 | `npm run build` | Production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint (flat config, Next.js rules) |
-| `npm test` | Run the Vitest suite once (202 tests in 7 files) |
+| `npm test` | Run the Vitest suite once (204 tests in 7 files) |
 | `npm run test:watch` | Vitest in watch mode |
 
 ---
@@ -71,7 +71,7 @@ Request text
 Verified points + conflicts
     ├─► lib/brief.ts      → brief text (fixed headings, fixed template, no second AI pass)
     ├─► lib/questions.ts  → questions for Unclear/Missing topics, conflicts first
-    ├─► lib/brief.ts      → checklist entries (one per Confirmed deliverable/feature)
+    ├─► lib/brief.ts      → checklist entries (Confirmed deliverables/features + accepted client answers)
     ├─► lib/coverage.ts   → quoted spans + sentences no quote touches
     └─► lib/reply.ts      → client reply loop and contradiction clean-up
 ```
@@ -240,13 +240,13 @@ docs/                       submission pack (problem, evidence, architecture, �
 
 ### Tests
 
-`npm test` runs 202 tests across seven files:
+`npm test` runs 204 tests across seven files:
 
 | File | Focus |
 | --- | --- |
 | `tests/analyse.test.ts` | Verification core with **fixed AI output**: invented quotes dropped, tentative/vague/negation downgrades (including negated clauses with short quotes), conflict verification, missing topics, hostile input, `AiResult` schema |
-| `tests/derive.test.ts` | Brief template, “To be confirmed”, edited-point markers, date never invented, question order, checklist entries and formatting |
-| `tests/reply.test.ts` | Proposal kinds, additions de-duplication, accepting/rejecting, conflict pruning (including “untouched conflict stays open”) |
+| `tests/derive.test.ts` | Brief template, “To be confirmed”, edited-point markers, date never invented, question order, checklist entries (including accepted client answers) and formatting |
+| `tests/reply.test.ts` | Proposal kinds, additions de-duplication, accepting/rejecting, checklist updates from accepted replies, conflict pruning (including “untouched conflict stays open”) |
 | `tests/coverage.test.ts` | Norm/char mapping, quote ranges with curly quotes and case, sentence spans, coverage percent, uncovered segments |
 | `tests/samples.test.ts` | All 20 samples: expected Confirmed/Unclear/Missing topics and conflicts hold; expected files cover the required traits |
 | `tests/assumptions.test.ts` | Ask AI suggestion helpers, open-topic selection, presets, normalisation, formatting, never Confirmed |

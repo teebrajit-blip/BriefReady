@@ -75,14 +75,19 @@ export function buildBrief(
 
 export type ChecklistEntry = { id: string; text: string };
 
-/** One tick box for each Confirmed deliverable or feature. */
+/**
+ * One tick box for each Confirmed deliverable or feature, plus every topic
+ * confirmed by an accepted client answer. The reply marker is kept separately
+ * so editing a reply point's wording does not remove it from the checklist.
+ */
 export function buildChecklist(items: Item[]): ChecklistEntry[] {
   return items
-    .filter(
-      (i) =>
-        i.status === "confirmed" &&
-        (i.category === "deliverable" || i.category === "feature"),
-    )
+    .filter((i) => {
+      if (i.status !== "confirmed") return false;
+      const isDeliverableOrFeature = i.category === "deliverable" || i.category === "feature";
+      const confirmedByReply = i.source === "client-reply" || i.fromReply === true;
+      return isDeliverableOrFeature || confirmedByReply;
+    })
     .map((i) => ({ id: i.id, text: i.text }));
 }
 

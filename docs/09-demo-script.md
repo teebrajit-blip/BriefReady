@@ -49,7 +49,7 @@ On the workspace:
 4. Six proposals appear in the **Proposed changes** panel above the questions. Show one: the old points and the new points with quotes and a *From client reply* tag.
 5. Say: *“Nothing has changed yet. I can reject any of these.”* Press **Reject** on one proposal and show that nothing else changed — the proposal simply disappears. (To bring the proposals back, press **Verify answer** again on the same answer.)
 6. Press **Accept change** on each remaining proposal (re-running the check first if you rejected one).
-7. After each accept, point to the review-bar counts updating. The conflicts disappear as their points are replaced, and each resolved question is removed automatically. End state: **8 Confirmed, 0 Unclear, 0 Missing, 0 conflicts**, Questions 0, Checklist 1.
+7. After each accept, point to the review-bar counts updating. The conflicts disappear as their points are replaced, and each resolved question is removed automatically. End state: **8 Confirmed, 0 Unclear, 0 Missing, 0 conflicts**, Questions 0, Checklist 7 (the initial deliverable plus the six reply-confirmed topics).
 8. Open **Brief**: the deadline (March), budget (₹30,000), design, pages, no-blog, photos are now facts with the reply as their source.
 
 ## 6. Saving and clearing (20 seconds)
