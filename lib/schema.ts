@@ -60,13 +60,63 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   responsibility: "Responsibility",
 };
 
-export const AiItem = z.object({
+/**
+ * The model occasionally repeats a topic name (most often "content") in the
+ * category field. Category is presentation metadata, so map a topic-shaped
+ * category to its natural category instead of failing the whole analysis.
+ * Unknown categories are still rejected by the schema.
+ */
+const TOPIC_CATEGORY_FALLBACK: Record<Topic, Category> = {
+  pages: "deliverable",
+  features: "feature",
+  content: "responsibility",
+  design: "constraint",
+  deadline: "date",
+  budget: "constraint",
+  responsibilities: "responsibility",
+  acceptance: "responsibility",
+  other: "constraint",
+};
+
+const lowerTrim = (value: unknown): unknown =>
+  typeof value === "string" ? value.trim().toLowerCase() : value;
+
+function normalizeModelItem(value: unknown): unknown {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+  const item = { ...(value as Record<string, unknown>) };
+
+  const rawTopic = lowerTrim(item.topic);
+  if (typeof rawTopic === "string" && (TOPICS as readonly string[]).includes(rawTopic)) {
+    item.topic = rawTopic;
+  }
+
+  const rawCategory = lowerTrim(item.category);
+  if (typeof rawCategory === "string" && (CATEGORIES as readonly string[]).includes(rawCategory)) {
+    item.category = rawCategory;
+  } else if (
+    typeof rawCategory === "string" &&
+    (TOPICS as readonly string[]).includes(rawCategory)
+  ) {
+    item.category = TOPIC_CATEGORY_FALLBACK[rawCategory as Topic];
+  } else {
+    item.category = rawCategory;
+  }
+
+  const rawStatus = lowerTrim(item.status);
+  if (rawStatus === "confirmed" || rawStatus === "unclear") item.status = rawStatus;
+
+  return item;
+}
+
+const AiItemObject = z.object({
   category: z.enum(CATEGORIES),
   topic: z.enum(TOPICS),
   text: z.string(),
   status: z.enum(["confirmed", "unclear"]),
   quote: z.string(),
 });
+
+export const AiItem = z.preprocess(normalizeModelItem, AiItemObject);
 
 export const AiConflict = z.object({
   quoteA: z.string(),

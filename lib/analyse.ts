@@ -26,9 +26,9 @@ export const norm = (s: string): string =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** Wording that makes a requirement tentative rather than settled. */
+/** Wording that makes a requirement tentative or still undecided. */
 export const TENTATIVE =
-  /\b(maybe|might|possibly|perhaps|if possible|not sure|ideally|probably|tentative|flexible|can we|could we|would like|i think|we think|hopefully|something like|shayad|shayd|agar ho sake|ho sake to|socha hai|lagta hai)\b/i;
+  /\b(maybe|might|possibly|perhaps|if possible|not sure|ideally|probably|tentative|flexible|can we|could we|would like|i think|we think|hopefully|something like|shayad|shayd|agar ho sake|ho sake to|socha hai|lagta hai|undecided|tbd|tbc|to be (?:decided|confirmed|finali[sz]ed|fixed|settled|determined|agreed)|(?:not|isn'?t|is not|aren'?t|are not|hasn'?t|has not|haven'?t|have not|wasn'?t|was not|weren'?t|were not)\s+(?:yet\s+|really\s+|fully\s+)?(?:decided|confirmed|finali[sz]ed|fixed|settled|determined|agreed)|yet to be (?:decided|confirmed|finali[sz]ed|fixed|settled|determined|agreed))\b/i;
 
 /** Words that sound like a requirement but cannot be checked or built as stated. */
 export const VAGUE =
@@ -36,6 +36,12 @@ export const VAGUE =
 
 const NEGATION =
   /\b(no|not|never|without|none|nothing|neither|nor|cannot|can't|don't|doesn't|isn't|aren't|won't|shouldn't|mustn't|needn't|dont|doesnt|isnt|arent|wont|cant|nahi|nahin|mat|bina)\b|n't\b/i;
+
+/** A design/colour reference is not a requirement for the client to supply content. */
+const DESIGN_MENTION =
+  /\b(colours?|colors?|palette|fonts?|typography|styles?|styling|themes?|visual|design|brand(?:ing)?|look)\b/i;
+const CONTENT_MENTION =
+  /\b(send|sends|sending|provide|provides|providing|supply|supplies|supplying|share|shares|sharing|give|gives|giving|upload|uploads|uploading|write|writes|writing|reuse|reusing|copy|text|photos?|images?|pictures?|logo|logos|videos?|documents?|files?|descriptions?|prices?|menus?|content)\b/i;
 
 /** True when the text contains a negating word (ignoring the phrase "not only"). */
 export function hasNegation(s: string): boolean {
@@ -112,6 +118,12 @@ export function analyse(
     // 1. Invented quotes (or empty points) are dropped.
     if (!quote || !text) continue;
     if (!haystack.includes(quote)) continue;
+
+    // A quote that only mentions colours or style from a reference is a
+    // design point, not a requirement for the client to provide content.
+    if (i.topic === "content" && DESIGN_MENTION.test(quote) && !CONTENT_MENTION.test(quote)) {
+      continue;
+    }
 
     const key = `${i.topic}::${quote}::${text.toLowerCase()}`;
     if (seen.has(key)) continue;

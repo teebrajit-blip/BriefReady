@@ -142,6 +142,22 @@ describe("downgrading doubtful points", () => {
     expect(byText(out, "Gallery")?.status).toBe("unclear");
   });
 
+  test("undecided wording such as 'not decided yet' downgrades to unclear", () => {
+    const request =
+      "The budget is not decided yet. The launch date is yet to be confirmed. Pages: Home and Contact.";
+    const out = analyse(
+      [
+        raw({ text: "Budget", quote: "The budget is not decided yet", topic: "budget", category: "constraint" }),
+        raw({ text: "Launch date", quote: "yet to be confirmed", topic: "deadline", category: "date" }),
+        raw({ text: "Home and Contact", quote: "Home and Contact", topic: "pages", category: "deliverable" }),
+      ],
+      request,
+    );
+    expect(byText(out, "Budget")?.status).toBe("unclear");
+    expect(byText(out, "Launch date")?.status).toBe("unclear");
+    expect(byText(out, "Home and Contact")?.status).toBe("confirmed");
+  });
+
   test("Hinglish tentative and vague wording downgrades to unclear", () => {
     const request = "Shayad ek blog chahiye. Design thoda modern rakho. Registration form is must.";
     const out = analyse(
@@ -241,6 +257,64 @@ describe("negations", () => {
       "We need not only a home page but also a pricing page.",
     );
     expect(byText(out, "Home page and pricing page")?.status).toBe("confirmed");
+  });
+});
+
+describe("content topic verification", () => {
+  test("a reference's design colours are not a client content requirement", () => {
+    const request =
+      "Our old leaflet has the brand colours, use navy and grey. We will send product photos.";
+    const out = analyse(
+      [
+        raw({
+          topic: "content",
+          category: "deliverable",
+          text: "Old leaflet content",
+          quote: "Our old leaflet has the brand colours",
+        }),
+        raw({
+          topic: "content",
+          category: "responsibility",
+          text: "Client sends product photos",
+          quote: "We will send product photos",
+        }),
+      ],
+      request,
+    );
+    expect(byText(out, "Old leaflet content")).toBeUndefined();
+    expect(byText(out, "Client sends product photos")?.status).toBe("confirmed");
+  });
+
+  test("content reuse that also mentions design is kept", () => {
+    const request = "Reuse the old brochure design and copy.";
+    const out = analyse(
+      [
+        raw({
+          topic: "content",
+          category: "responsibility",
+          text: "Reuse old brochure design and copy",
+          quote: "Reuse the old brochure design and copy",
+        }),
+      ],
+      request,
+    );
+    expect(byText(out, "Reuse old brochure design and copy")?.status).toBe("confirmed");
+  });
+
+  test("dropping a design-only content point leaves content Missing", () => {
+    const request = "Use the colours from our old leaflet.";
+    const out = analyse(
+      [
+        raw({
+          topic: "content",
+          category: "deliverable",
+          text: "Old leaflet content",
+          quote: "the colours from our old leaflet",
+        }),
+      ],
+      request,
+    );
+    expect(out.some((i) => i.topic === "content" && i.status === "missing")).toBe(true);
   });
 });
 

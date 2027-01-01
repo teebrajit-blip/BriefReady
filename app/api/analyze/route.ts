@@ -21,6 +21,36 @@ function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/** Safe error summary for logs: never includes request text, prompts, output or keys. */
+function safeErrorSummary(e: unknown): string {
+  const parts = [e instanceof Error ? e.name : "unknown error"];
+  if (typeof e === "object" && e !== null) {
+    if ("status" in e) {
+      const status = Number((e as { status?: unknown }).status);
+      if (Number.isFinite(status) && status > 0) parts.push(`HTTP ${status}`);
+    }
+    if ("code" in e) {
+      const code = (e as { code?: unknown }).code;
+      if (typeof code === "string" && /^[A-Z0-9_:-]+$/i.test(code)) parts.push(`code ${code}`);
+    }
+  }
+  return parts.join(" ");
+}
+
+function schemaIssueSummary(error: {
+  issues: ReadonlyArray<{ path: ReadonlyArray<PropertyKey>; code: string }>;
+}): string {
+  const shown = error.issues
+    .slice(0, 5)
+    .map((issue) => `${issue.path.join(".") || "(root)"}:${issue.code}`);
+  const more = error.issues.length > shown.length ? ` +${error.issues.length - shown.length} more` : "";
+  return `${shown.join(", ")}${more}`;
+}
+
+function isPermanentStatus(status: number | undefined): boolean {
+  return status === 400 || status === 401 || status === 403 || status === 404;
+}
+
 let client: GoogleGenAI | null = null;
 let clientKey = "";
 
@@ -96,22 +126,37 @@ export async function POST(req: Request) {
         },
       });
 
-      const parsed = AiResult.parse(JSON.parse(res.text ?? ""));
+      const raw = res.text ?? "";
+      let json: unknown;
+      try {
+        json = JSON.parse(raw);
+      } catch {
+        // Do not log the response text: it can contain quotes from the request.
+        console.error(`[analyze] attempt ${attempt + 1} failed: invalid JSON (${raw.length} chars)`);
+        if (attempt < MAX_ATTEMPTS - 1) await wait(BACKOFF_MS[attempt] ?? 900);
+        continue;
+      }
+
+      const parsed = AiResult.safeParse(json);
+      if (!parsed.success) {
+        // Paths, codes and enum details only; never values, quotes or text.
+        console.error(
+          `[analyze] attempt ${attempt + 1} failed: schema validation (${schemaIssueSummary(parsed.error)})`,
+        );
+        if (attempt < MAX_ATTEMPTS - 1) await wait(BACKOFF_MS[attempt] ?? 900);
+        continue;
+      }
+
       // Verification happens here on the server, after the model answers.
-      return Response.json(verifyAll(parsed, text));
+      return Response.json(verifyAll(parsed.data, text));
     } catch (e) {
-      // Log only the error type and status: never log the request text.
       const status =
         typeof e === "object" && e !== null && "status" in e
           ? Number((e as { status?: unknown }).status)
           : undefined;
-      console.error(
-        `[analyze] attempt ${attempt + 1} failed:`,
-        e instanceof Error ? e.name : "unknown error",
-        Number.isFinite(status) ? `(HTTP ${status})` : "",
-      );
+      console.error(`[analyze] attempt ${attempt + 1} failed: ${safeErrorSummary(e)}`);
       // A bad key, unknown model or rejected request will not fix itself on retry.
-      if (status === 400 || status === 401 || status === 403 || status === 404) break;
+      if (isPermanentStatus(status)) break;
       if (attempt < MAX_ATTEMPTS - 1) await wait(BACKOFF_MS[attempt] ?? 900);
     }
   }
