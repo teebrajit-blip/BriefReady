@@ -18,9 +18,8 @@ export default function ChecklistPanel({ entries, checked, onCheck }: Props) {
         </span>
         <h3>No Confirmed checklist items yet</h3>
         <p>
-          The checklist includes Confirmed deliverables and features, plus topics confirmed by
-          accepted client answers. Resolve an Unclear point or accept a client reply to add items
-          here.
+          This checklist contains confirmed deliverables, features, and details from accepted
+          client responses. Resolve Unclear points or accept client replies to add more items.
         </p>
       </div>
     );
@@ -31,8 +30,8 @@ export default function ChecklistPanel({ entries, checked, onCheck }: Props) {
   return (
     <div className="checklist-panel">
       <p className="panel-intro">
-        One tick box for every Confirmed deliverable or feature, plus points confirmed by accepted
-        client answers. Unclear items stay out until they are settled.
+        Every confirmed requirement appears as a seperate checklist item, including details validated
+        through client responses. Unresolved items are excluded until confirmed.
       </p>
       <ul className="checklist">
         {entries.map((entry) => (

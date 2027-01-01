@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "BriefReady — Turn a messy request into an honest brief",
+    default: "BriefReady — Turn raw client input into actionable requirements",
     template: "%s · BriefReady",
   },
   description:
-    "Paste a client's project request and get an editable brief where every Confirmed point carries a verified quote, shaky wording is marked Unclear, and missing topics come from a fixed checklist.",
+    "Paste a client's project request and instantly generate an editable brief that links every Confirmed requirement to a verified quote, flags ambiguous statements as Unclear, and identifies missing information through a standardized checklist.",
   applicationName: "BriefReady",
 };
 

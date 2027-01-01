@@ -19,38 +19,38 @@ type Props = {
 const STEPS = [
   {
     n: "01",
-    title: "AI reads and copies",
-    body: "The model finds candidate points and copies the supporting words, verbatim, from the request. It never writes the brief.",
+    title: "AI reads and identifies",
+    body: "The model scans the request for relevant details and copies supporting text word for word. Every identified point comes from the original request, and not invented.",
   },
   {
     n: "02",
     title: "Code checks every quote",
-    body: "A point whose quote is not in the request is removed. Vague words, hedges, contradictions and misread negations turn Confirmed into Unclear.",
+    body: "Any point without an exact match in the original request is removed. Vague words, uncertainty, contradictions and misread negations are flagged as Unclear.",
   },
   {
     n: "03",
-    title: "A fixed checklist finds gaps",
+    title: "A standard checklist identifies missing details",
     body: "Eight important topics become Missing when nobody mentions them. Silence is never treated as a yes.",
   },
   {
     n: "04",
-    title: "You decide and send",
-    body: "Send the questions, paste the client's answer under each one, accept or reject the verified changes, then copy the brief, questions and checklist.",
+    title: "Review, decide and share",
+    body: "Share the questions with your client, paste their responses under each one, accept or reject the verified changes, then copy the brief, questions and checklist.",
   },
 ];
 
 const UPGRADES = [
   {
     title: "Client reply loop",
-    body: "Paste the client's answer under the question it answers. It gets the same quote checks; each change is shown before and after, nothing changes until you accept it, and a resolved question disappears.",
+    body: "Paste the client's response under the question it addresses. Each answer goes through the same verification process, with proposed changes displayed before and after. Nothing is updated without your approval, and resolved questions are removed",
   },
   {
     title: "Contradiction detection",
-    body: "When a request disagrees with itself, both quotes are verified, both points become Unclear, and a conflict question moves to the top of the list.",
+    body: "When requirements contradict each other bpth supporting quotes are verified and marked Unclear, and a conflict question moves to the top of the list.",
   },
   {
-    title: "Coverage view",
-    body: "Flag sentences that no verified quote touches, so you can see at a glance what the AI may have overlooked.",
+    title: "Check source coverage",
+    body: "Identify sentences in the original request that aren't supported by any verified quote, so you can see at a glance what the AI may have overlooked.",
   },
 ];
 
@@ -71,9 +71,8 @@ export default function Landing({
           <p className="eyebrow">New brief</p>
           <h1 className="page-title">Turn a client request into a brief you can trust.</h1>
           <p className="page-lead">
-            Paste one client message. BriefReady sorts every requirement into <strong>Confirmed</strong>,{" "}
-            <strong>Unclear</strong> or <strong>Missing</strong> — and shows the client&apos;s own words
-            behind each point.
+            Paste a client's message and let BriefReady organise every requirement into <strong>Confirmed</strong>,{" "}
+            <strong>Unclear</strong> or <strong>Missing</strong> categories. Every confirmed point is backed by the client&apos;s own words.
           </p>
         </div>
         <div className="ai-status">

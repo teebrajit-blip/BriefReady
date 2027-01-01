@@ -171,7 +171,7 @@ export default function Workspace(props: WorkspaceProps) {
             <p className="eyebrow">Brief workspace</p>
             <h1 className="page-title-sm">{title}</h1>
             <p className="page-lead-sm">
-              Work through one section at a time: check the request, review the points, then use the
+              Work through one section at a time: review the request, check the points, then use the
               brief, questions and checklist.
             </p>
           </div>
@@ -187,7 +187,7 @@ export default function Workspace(props: WorkspaceProps) {
               type="button"
               className="btn btn-secondary btn-sm"
               onClick={props.onNewRequest}
-              title="Back to the request box. The text stays so you can tweak it."
+              title="Return to the original request box. Your text is saved for editing."
             >
               New request
             </button>
@@ -230,13 +230,13 @@ export default function Workspace(props: WorkspaceProps) {
             ) : null}
             {editedCount > 0 ? (
               <span className="stat stat-edited">
-                <strong>{editedCount}</strong> edited by you
+                <strong>{editedCount}</strong> Edited by you
               </span>
             ) : null}
             {proposedCount > 0 ? (
               <span className="stat stat-proposed">
                 <IconSparkles size={13} />
-                <strong>{proposedCount}</strong> proposed
+                <strong>{proposedCount}</strong> Proposed
               </span>
             ) : null}
           </div>
@@ -272,8 +272,9 @@ export default function Workspace(props: WorkspaceProps) {
                   What the client actually wrote
                 </h2>
                 <p className="stage-sub">
-                  Verified quotes are highlighted. Select one to pick out its point, or turn on Coverage
-                  to see sentences that no quote touches.
+                  Verified quotes are highlighted in the request.
+                  Select one to loacte its point, or switch on Coverage
+                  to see sentences with no supporting quotes.
                 </p>
               </div>
               <div className="stage-actions">
@@ -316,9 +317,9 @@ export default function Workspace(props: WorkspaceProps) {
                   Points found in the request
                 </h2>
                 <p className="stage-sub">
-                  Grouped by how much the request supports them. Edit any clumsy wording — it is then
-                  marked <strong>Edited by you</strong>. Open a point&apos;s quote to see it in the
-                  request.
+                  Points are grouped by how clearly the request supports them.
+                  Edit any clumsy wording, your changes will be marked <strong>Edited by you</strong>.
+                  Open a point&apos;s quote to trace it back to the original request.
                 </p>
               </div>
             </header>
@@ -329,7 +330,8 @@ export default function Workspace(props: WorkspaceProps) {
                   <strong>
                     {conflicts.length} contradiction{conflicts.length === 1 ? "" : "s"} found.
                   </strong>{" "}
-                  Both sides are quoted and marked Unclear below. Answer the conflict question
+                  Both conflicting statements are quoted and marked Unclear below.
+                  Answer the clarification question to resolve the conflict.
                   {conflicts.length === 1 ? "" : "s"} to settle {conflicts.length === 1 ? "it" : "them"}.
                 </p>
                 <button
@@ -345,8 +347,8 @@ export default function Workspace(props: WorkspaceProps) {
 
             <div className="panel stage-card">
               <p className="quote-check-note">
-                <strong>Check that each quote really supports its point.</strong> Code can prove the
-                words exist in the request, not that they mean what the label says.
+                <strong>Check that each quote really supports its point.</strong> Code verifies that
+                the words exist in the request, not that their interpretation is correct.
               </p>
               <ItemList
                 items={items}
@@ -369,8 +371,9 @@ export default function Workspace(props: WorkspaceProps) {
                   The brief
                 </h2>
                 <p className="stage-sub">
-                  Built only from Confirmed points, with a fixed heading for every topic. Edit any
-                  line — your version is kept and marked as yours.
+                  The brief is generated exclusively from Confirmed points, with a
+                  predefined headingfor every topic. Edit any section as needed,
+                  your changes will be preserved and marked as Edited by you.        
                 </p>
               </div>
               <div className="stage-actions">
@@ -400,8 +403,9 @@ export default function Workspace(props: WorkspaceProps) {
                   Questions for the client
                 </h2>
                 <p className="stage-sub">
-                  One per open topic, written from the client&apos;s own words. Add their answer under a
-                  question and verify it — when you accept the change, the question disappears.
+                  One for each unresolved topic, written using the client&apos;s original wording.
+                  Add the client's response under the relevant question and verify it.
+                  Once you accept the update, the question is removed.
                 </p>
               </div>
               <div className="stage-actions">
@@ -428,8 +432,8 @@ export default function Workspace(props: WorkspaceProps) {
                       Proposed changes
                     </h3>
                     <p className="proposals-sub">
-                      Checked against the client&apos;s answer with the same quote checks. Nothing
-                      changes until you accept each one.
+                      Each response is checked against the client&apos;s answer with the same quote checks.
+                      Nothing changes until you approve each proposed update.
                     </p>
                   </div>
                   <span className="chip chip-edited">
@@ -486,8 +490,9 @@ export default function Workspace(props: WorkspaceProps) {
                   Delivery checklist
                 </h2>
                 <p className="stage-sub">
-                  One tick box for every Confirmed deliverable or feature, plus points confirmed by
-                  accepted client answers. Unclear items stay out until they are settled.
+                  Every Confirmed requirement appears as a seperate checklist item,
+                  including details validated through client responses.
+                  Unresolved items are excluded until Confirmed.
                 </p>
               </div>
               <div className="stage-actions">

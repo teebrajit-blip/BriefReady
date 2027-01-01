@@ -102,7 +102,7 @@ export default function ProposalCard({ proposal, oldItems, onAccept, onReject }:
           Reject
           <span className="sr-only"> the change for {topic}</span>
         </button>
-        <span className="proposal-wait">Nothing changes until you accept.</span>
+        <span className="proposal-wait">Nothing is updated without your approval.</span>
       </footer>
     </article>
   );

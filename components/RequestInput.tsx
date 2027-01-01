@@ -49,7 +49,7 @@ export default function RequestInput({
           <h2 id="request-title" className="panel-title">
             The client&apos;s request
           </h2>
-          <p className="panel-sub">Paste the message exactly as you received it — rough notes are fine.</p>
+          <p className="panel-sub">Paste the client's original message as received. Messy notes and incomplete requests are fine.</p>
         </div>
         <span className="chip chip-soft">
           <IconLock size={13} />
@@ -147,7 +147,7 @@ export default function RequestInput({
       <div className="sample-picker">
         <p className="sample-picker-title">
           <IconSparkles size={14} />
-          Want to see it first? Load a sample request
+          Curious how it works? Explore the features with a sample request.
         </p>
         <div className="chip-row">
           {DEMO_SAMPLES.map((s) => {
