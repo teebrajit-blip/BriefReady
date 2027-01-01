@@ -14,9 +14,9 @@ type Props = {
 const GROUPS: Status[] = ["confirmed", "unclear", "missing"];
 
 const EMPTY_COPY: Record<Status, string> = {
-  confirmed: "Nothing is Confirmed yet. The request did not state anything clearly enough.",
-  unclear: "No Unclear points. Everything mentioned is either Confirmed or still Missing.",
-  missing: "Nothing important is Missing. Every checklist topic has been answered.",
+  confirmed: "No Confirmed details found. The request doesn't contain any sufficiently clear requirements.",
+  unclear: "No Unclear points found. Everything mentioned is either Confirmed or Missing.",
+  missing: "Nothing important is Missing. All checklist topics have been addressed.",
 };
 
 const TOPIC_INDEX = new Map(TOPICS.map((topic, index) => [topic, index]));

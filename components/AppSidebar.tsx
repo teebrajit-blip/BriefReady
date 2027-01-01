@@ -127,8 +127,8 @@ export default function AppSidebar({ active, workspace }: Props) {
             Verified, not guessed
           </p>
           <p>
-            Every Confirmed point carries a quote checked by code. Live AI runs on the server with Google
-            Gemini.
+            Every Confirmed point comes with a verified quote checked by code.
+            Live AI processing is handled securely on the server through Google Gemini.
           </p>
         </div>
       </div>

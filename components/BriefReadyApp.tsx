@@ -33,7 +33,7 @@ import Workspace from "./Workspace";
 
 function friendlyError(e: unknown): string {
   if (e instanceof AnalysisError) return e.message;
-  return "Something went wrong. Please try again.";
+  return "Error! Something went wrong. Please try again.";
 }
 
 /** Keep only the entries whose keys are still open (e.g. after a question is resolved). */

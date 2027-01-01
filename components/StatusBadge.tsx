@@ -4,15 +4,15 @@ import { IconCheck, IconCircleDash, IconHalf } from "./icons";
 export const STATUS_COPY: Record<Status, { label: string; description: string }> = {
   confirmed: {
     label: "Confirmed",
-    description: "The request states it clearly, and there is a quote.",
+    description: "Clearly stated in the request and supported by an exact quote.",
   },
   unclear: {
     label: "Unclear",
-    description: "Mentioned, but vaguely, tentatively or in conflict with something else.",
+    description: "Mentioned in the request, but vaguely, tentatively or in conflict with something else.",
   },
   missing: {
     label: "Missing",
-    description: "An important topic the request says nothing about, so there is no quote.",
+    description: "An important detail not addressed in the request. No supporting information is available.",
   },
 };
 

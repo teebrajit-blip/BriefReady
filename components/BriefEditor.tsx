@@ -25,8 +25,8 @@ export default function BriefEditor({ briefText, edited, outOfDate, onChange, on
           <p>
             <strong>Edited by you.</strong>{" "}
             {outOfDate
-              ? "You changed points after editing the brief directly. Rebuilding will replace your edits with the current points."
-              : "You edited this brief directly. It stays exactly as you wrote it until you rebuild from the points."}
+              ? "You have made changes to the brief. Rebuilding will replace your edits with the updated points."
+              : "You've edited this brief manually. Your changes will remain unchanged until you rebuild from the points."}
           </p>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onRebuild}>
             Rebuild from points
@@ -55,8 +55,8 @@ export default function BriefEditor({ briefText, edited, outOfDate, onChange, on
       />
       <p id={`${id}-help`} className="panel-foot">
         {edited
-          ? "Copy uses your edited text. Rebuild from points when you want the template version back."
-          : "Once you type here, the brief is marked Edited by you and is never overwritten automatically."}
+          ? "Your edited version will be copied. Rebuild from the points to restore the original template."
+          : "Once you type here, the brief is marked 'Edited by you'. Your text won't be overwritten automatically."}
       </p>
     </div>
   );
